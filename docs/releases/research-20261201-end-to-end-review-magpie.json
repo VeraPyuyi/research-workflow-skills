@@ -3,7 +3,7 @@
   "scope": "workflow-release",
   "receipt_id": "research-20261201-end-to-end-review-magpie",
   "status": "passed",
-  "bundle_digest": "sha256:03595988bffabfff0102e196a28f962b7cf15e83b12ed2cf853f55c4d7f638d5",
+  "bundle_digest": "sha256:fa7ebc2cd03d6361350029a5a09f02f1c6ca83c2b93827985c4cd4687aafe5b4",
   "evidence_refs": [
     "docs/CHANGELOG.md",
     "tests/test_workflow_lab.py",

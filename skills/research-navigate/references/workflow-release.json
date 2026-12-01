@@ -46,7 +46,7 @@
     "research-navigate/references/hosts/codex-goal.md": "fab2779bca29193ef07b005f97b02038f37313afba1bc1060be755a2bb1a2d19",
     "research-navigate/references/implementation-comparison.md": "a9a6d957bb6fd37ea87382b63df5bdd34a8e60804f4e41552c97d0b5b40e1f90",
     "research-navigate/references/live-validation.md": "8faaa49f3b484b8aaa1f518dd965eae4df244c9effea0406bafd30c1a85a92ea",
-    "research-navigate/references/mathematical-work.md": "a07c5c6fb73732b122b63b748974a6fbf19fecb4b11860a5e516d825384f9da5",
+    "research-navigate/references/mathematical-work.md": "f06d2e44fd6ee72b2b7b804634af1e8ff612aec7f8f60446cdffe5ad35ba095b",
     "research-navigate/references/model-activation.md": "446870df403a2e894ae826e85bb4cf797b1d2be1fc6a2baa447ec8c791f167ea",
     "research-navigate/references/model-routing.json": "196a20c8670cdd8f5e7996ef96e7eae4752dc6cea1e96ebaa711c5b5cae541bf",
     "research-navigate/references/model-routing.md": "75682bec5299f854a795288cd1ea85bcc203030bf0309c205a01f1145588e85d",
@@ -111,5 +111,5 @@
   "validation_receipts": [
     "docs/releases/research-20261201-end-to-end-review-magpie.json"
   ],
-  "bundle_digest": "sha256:03595988bffabfff0102e196a28f962b7cf15e83b12ed2cf853f55c4d7f638d5"
+  "bundle_digest": "sha256:fa7ebc2cd03d6361350029a5a09f02f1c6ca83c2b93827985c4cd4687aafe5b4"
 }

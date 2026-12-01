@@ -108,11 +108,11 @@ principal evidence and original-problem connection, M4/M5 retain the two fresh
 venue reviews. Reopen only affected checks when definitions or claims change.
 No mandatory per-lemma reviewer, full test suite or new literature sweep.
 
-Optimizer lessons name the actual changed decision, consuming stage, protected
-strengths and evidence. Classify as `shared_behavior`, `domain_reference`,
-`project_only` or `defer`. Keep the existing 20% budget, at most three candidates,
-one targeted revision each and one publication per milestone. Do not delay a
-complete paper for optional optimization.
+Retrospective events from mathematical work name the actual changed decision,
+consuming stage, protected strengths and evidence, and classify the lesson as
+`shared_behavior`, `domain_reference`, `project_only` or `defer`. Shared lessons
+reach the skills only through a repository workflow-lab round, never from
+inside the project. Do not delay a complete paper for optional optimization.
 
 Adapted independently from MathRSI commit
 `de556f3d5427343153d8d24bed4578ccfe66400c`: survey, actual-input-coverage,
