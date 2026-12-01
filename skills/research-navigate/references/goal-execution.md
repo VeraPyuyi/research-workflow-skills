@@ -216,7 +216,7 @@ Before completion, establish all of the following:
 
 Before marking the Goal complete, verify the complete reviewer history with
 `scripts/reviewer_panel.py` and link each score to its verified reviewer and revision.
-Run `research-write/scripts/claim_audit.py` and `research-survey/scripts/verify_refs.py`
+Run `research-write/scripts/claim_audit.py --final` and `research-survey/scripts/verify_refs.py`
 on the final manuscript bytes, then the [M5 score check](../../research-review/references/venue-review.md)
 (`research-review/scripts/check_score.py`), which requires every registered,
 calibrated panel member to give at least 8/10 on that same digest.

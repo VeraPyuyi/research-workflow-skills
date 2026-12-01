@@ -26,6 +26,13 @@ Use ablations to isolate relevant components; consider calibration, robustness,
 distribution shift or mechanism checks only when they bear on the claim.
 Report resource and predictive-quality tradeoffs with their conditions.
 
+For a speed, latency or throughput claim, also compute an analytic floor from
+the operation's FLOPs and bytes moved at the hardware's peak rates (a roofline;
+tools such as Proofline add formal bounds). A measurement below the floor is a
+measurement error, not a result; the gap to the floor shows remaining headroom.
+Label each hardware number as measured or vendor-specified, and state the
+idealized model behind any bound next to it.
+
 ## Review and product
 
 Trace the evaluated checkpoint and preprocessing into the product. Check that

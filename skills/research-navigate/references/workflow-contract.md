@@ -186,6 +186,10 @@ Reuse unchanged audit coverage and recheck only affected surfaces after repair.
   outcome, not a failure to hide.
 - Evaluation code and evaluation data are protected inputs: method workers do
   not edit them, and their hashes are rechecked before principal conclusions.
+- A delegated worker returns evidence (commands run, outputs, paths, diffs,
+  numbers), not only a verdict. Form your own view from the source and data
+  before reading its summary; its PASS is a claim until the check is rerun or
+  its output inspected.
 - A citation enters a manuscript only after its identity resolves against a
   bibliographic source (see the survey skill's `verify_refs.py`); unresolved
   entries stay in the literature record as gaps.
