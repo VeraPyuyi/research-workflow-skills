@@ -13,6 +13,8 @@ research/
   brief.md                task brief (question, study type, success/stop,
                           budget, venue, delegation, theory_mode, checkpoints)
   focus/anchor.md         research_focus: theme_envelope and active_thesis
+  propositions.json       optional proposition tree linking thesis, reuse,
+                          routes and claims (see proposition-tree.md)
   literature.jsonl        one source per line
   protocol/P3.md          protocol revision
   protocol/P3.lock        hash lock of that revision
@@ -56,6 +58,12 @@ research/
 empty when the analysis followed the protocol), `evidence_changed_decision`
 (which observation changed which decision, or `null`).
 
+`propositions.json`: `schema_version`, `thesis_version`, `root`, `nodes`
+(`id`, `statement`, `kind`, `parent`, `route`, `depends_on`, `tractable`,
+`role`, `claim_ids`, `reuse`, `anchored`, `retired`) and `routes` (`id`,
+`node`, `status`, `falsifier`, `budget` or `deadline`, `last_progress`,
+`retired_reason`); see the [proposition tree](proposition-tree.md).
+
 ## Checks
 
 From the navigator's directory:
@@ -64,10 +72,13 @@ From the navigator's directory:
 python scripts/check_records.py lock-protocol --project <dir> --protocol research/protocol/P3.md --approval <ref>
 python scripts/check_records.py lock-evaluator --project <dir> <evaluator files...>
 python scripts/check_records.py check --project <dir> --milestone M3
+python scripts/propositions.py agenda --project <dir> --today <YYYY-MM-DD>
 ```
 
 `check` reports structural problems by milestone: M1 needs a brief and a
 locked protocol; M2 adds the evaluator lock; M3 adds run and claim ledgers
 whose claims cite completed, measured runs under the locked protocol and an
 unchanged evaluator; M4 and M5 add resolved literature for every source the
-manuscript cites. It checks consistency of the records, not the science.
+manuscript cites. When `propositions.json` exists, every milestone also checks
+the tree's structure and reuse records. It checks consistency of the records,
+not the science.

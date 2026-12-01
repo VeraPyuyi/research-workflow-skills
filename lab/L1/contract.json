@@ -26,5 +26,6 @@
       "limit": null,
       "unit": "minutes"
     }
-  }
+  },
+  "controls_note": "Re-frozen on 2026-12-01 when the proposition-tree scenario suite was added to the meta layer; L1 still runs only the core and integrity suites."
 }

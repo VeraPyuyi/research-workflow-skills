@@ -19,6 +19,11 @@ Perform or request this audit when:
 For a bounded paper reading or local bug fix, check the directly relevant existing
 work without expanding into a full survey.
 
+With a [proposition tree](proposition-tree.md), run this audit for each node
+before it is split or attacked, against this project's results, earlier
+projects' claim records and prior work; the node's `reuse` field records the
+relationship and points to the audit record.
+
 ## Audit record
 
 For each candidate, record:

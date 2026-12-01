@@ -49,7 +49,9 @@ Do not turn that request into only a plan for enabling Goal later.
 2. Identify the requested outcome and study type: method, experiment, evaluation,
    empirical analysis, theory, a combination, or product. Combine relevant domain tags.
 3. Find the smallest missing dependency for the next outcome. Preserve valid
-   previous decisions. Skip irrelevant stages with a reason.
+   previous decisions. Skip irrelevant stages with a reason. When the thesis
+   needs several intermediate results, keep a [proposition tree](references/proposition-tree.md)
+   and take the next work package from `scripts/propositions.py agenda`.
 4. For method studies, arrange minimal evaluation support, baseline verification,
    then substantial new-method implementation. For new benchmarks or empirical
    studies, arrange measurement implementation and calibration before baselines.
