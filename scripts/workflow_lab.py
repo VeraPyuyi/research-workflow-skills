@@ -234,8 +234,12 @@ def _words(files):
 
 
 def diff_trees(baseline_dir, candidate_dir):
-    """Changed files, line counts and instruction words (.md/.yaml) of two exported skills trees."""
-    base, cand = tree_files(baseline_dir), tree_files(candidate_dir)
+    """Changed files, line counts and instruction words (.md/.yaml) of two exported skills trees.
+
+    Line endings are ignored: git archive and a working tree may convert them differently.
+    """
+    base = {k: v.replace(b"\r\n", b"\n") for k, v in tree_files(baseline_dir).items()}
+    cand = {k: v.replace(b"\r\n", b"\n") for k, v in tree_files(candidate_dir).items()}
     changed = sorted(k for k in set(base) | set(cand) if base.get(k) != cand.get(k))
     added = removed = 0
     rewritten = []
