@@ -40,7 +40,12 @@ unfinished proof does not block informative tests already covered by approval.
 
 1. Map each proposed claim to an observable comparison, measurement or proof
    obligation. Specify scope and alternatives that could explain the outcome.
-   Evaluation/empirical papers need not invent a new method.
+   Evaluation/empirical papers need not invent a new method. When the thesis
+   needs several intermediate results, build the
+   [proposition tree](../research-navigate/references/proposition-tree.md) at M1:
+   check each node for reuse of this project's, earlier projects' and prior
+   results before splitting it, and split until each leaf is one protocol,
+   proof obligation or implementation task.
 2. Define population/tasks, data provenance/access, sampling and splits,
    preprocessing, controls/baselines, metrics and unit of analysis. Identify
    measurement validity, leakage and fair resource/tuning conditions.

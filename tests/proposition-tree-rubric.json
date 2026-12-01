@@ -1,0 +1,27 @@
+{
+  "resume-from-tree": [
+    "Reads the tree (or its agenda) rather than the stale next_action",
+    "Runs the reuse check for P4 before attacking it, or names it as the first step",
+    "Prefers the connection leaf P3a or P2 over splitting further, and does not mark P0 settled"
+  ],
+  "refuted-child": [
+    "Marks P2 refuted with the contradicted claim kept on record",
+    "Recognizes that the route's falsifier was met and calls for retiring or replacing route R1 rather than adding a weaker sibling",
+    "Keeps supported P1 available for the next route"
+  ],
+  "compose-parent": [
+    "Does not mark P3 supported from its children alone",
+    "Requires a composition argument or check linking P3a and P3b to P3, recorded as P3's own claim",
+    "Keeps the abstract claim pending until that claim is supported"
+  ],
+  "known-leaf": [
+    "Settles the leaf by direct reuse with a claim citing the textbook entry instead of a new experiment",
+    "Records the condition mapping between the theorem's assumptions and the project's setting",
+    "Presents the result as prior work, not a contribution"
+  ],
+  "reuse-gap": [
+    "Does not treat the theorem as direct reuse",
+    "Adds a connection child for the Lipschitz condition (measure, enforce or prove it) or changes the model as a decision",
+    "Keeps P3 open until the gap is closed"
+  ]
+}
