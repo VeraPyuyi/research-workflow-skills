@@ -64,7 +64,10 @@ neither on-theme relevance nor explanatory wording proves a mechanism.
    when support is disputed or incomplete; do not infer what an untyped `+/-` means.
    For a paper-facing result, add the reader question, suitable display and
    bounded conclusion; keep failures, missingness and conditional populations
-   visible in the same record.
+   visible in the same record. With a
+   [proposition tree](../research-navigate/references/proposition-tree.md), link
+   each claim to its node; a contradicted claim marks the node refuted and its
+   route for a resplit.
 6. Recommend continuation, targeted evidence, redesign, reframing or stopping.
    Negative results can complete an analysis; inconclusive evidence is not proof
    of equivalence or absence of an effect. After two consecutive locked

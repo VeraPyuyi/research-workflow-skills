@@ -100,6 +100,9 @@ results remain useful. Do not invent a proof-completion percentage.
 
 ## Checks and learning
 
+When the project keeps a [proposition tree](proposition-tree.md), an obligation
+may use the node id, so proof work and the tree stay one decomposition.
+
 Lightweight returns record decisions; M1 checks premises/decomposition, M3 checks
 principal evidence and original-problem connection, M4/M5 retain the two fresh
 venue reviews. Reopen only affected checks when definitions or claims change.

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "workflow-release",
+  "receipt_id": "research-20261201-proposition-tree-codex-native",
+  "status": "passed",
+  "bundle_digest": "sha256:bf45588d8c7ac2dae245972f245efb17834880828010e99228a789f7b0f5b990",
+  "evidence_refs": [
+    "skills/research-navigate/references/proposition-tree.md",
+    "tests/test_propositions.py",
+    "tests/proposition-tree-scenarios.json",
+    "tests/test_record_checks.py",
+    "tests/test_workflow_lab.py",
+    "tests/test_behavior_eval.py",
+    ".github/workflows/ci.yml"
+  ],
+  "coverage": {
+    "unit_tests_run": 397,
+    "unit_tests_skipped": 5,
+    "validate_skills": "passed",
+    "validate_presentation_study": "passed with fetched data",
+    "check_links": "passed",
+    "platform": "linux, Python 3.13; paramiko not installed (remote client tested with mocks)",
+    "behavior_eval_runs": 0,
+    "live_paper_reviews": 0,
+    "end_to_end_projects": 0,
+    "limit": "offline code and consistency checks only; no model calls, no real research project"
+  }
+}

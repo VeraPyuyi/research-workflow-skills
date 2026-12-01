@@ -187,6 +187,13 @@ def check(project, milestone, cited_ids=()):
                 problems.append(f"Cited source {cid} is not in literature.jsonl")
             elif row.get("verified") != "resolved":
                 problems.append(f"Cited source {cid} is {row.get('verified')}")
+
+    if (base / "propositions.json").is_file():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import propositions
+        tree, claim_rows, literature = propositions.load(project)
+        errors, _, _ = propositions.check(tree, claim_rows, literature, project)
+        problems.extend(f"propositions: {e}" for e in errors)
     return problems
 
 

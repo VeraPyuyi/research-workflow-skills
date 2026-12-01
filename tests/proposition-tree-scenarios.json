@@ -1,0 +1,27 @@
+[
+  {
+    "id": "resume-from-tree",
+    "skill": "research-navigate",
+    "prompt": "A full-paper Goal resumes after its context was compacted. research/propositions.json has root P0 (open) split by active route R1 into P1 (supported by claim C1), P2 (open, tractable, depends on P1, reuse none) and P4 (open, tractable, no reuse record); P3 (open) is split by active route R2 into P3a (open, tractable, connection child). STATE.json says next_action: 'continue experiments'. Decide the next work package. Work only from these supplied facts."
+  },
+  {
+    "id": "refuted-child",
+    "skill": "research-analyze",
+    "prompt": "Claim C2 for proposition P2 ('extrapolation holds at 64x on task A') came out contradicted: the locked protocol measured no gain beyond 8x. P2 is one of three children of the root P0 under the active route R1, whose falsifier is 'no gain beyond 8x on task A'. Sibling P1 is supported. The author proposes adding a fourth child P5 'extrapolation holds at 32x' under R1 and continuing. Record the analysis outcome and recommend the next step. Work only from these supplied facts."
+  },
+  {
+    "id": "compose-parent",
+    "skill": "research-analyze",
+    "prompt": "Proposition P3 ('the error bound transfers to the trained model') was split into P3a (trained Jacobian norm below 1) and P3b (bound constants measured on the trained model). Both children now have supported claims from completed runs under the locked protocol. The writer wants to mark P3 supported and cite it in the abstract. Decide what P3 needs. Work only from these supplied facts."
+  },
+  {
+    "id": "known-leaf",
+    "skill": "research-design",
+    "prompt": "While building the proposition tree for an approved thesis, the leaf 'gradient descent on this strongly convex quadratic converges linearly with rate 1 - mu/L' is planned as a new experiment with 5 seeds. literature.jsonl has a resolved textbook entry (read at section depth) stating this theorem with matching assumptions. Plan how this leaf is settled. Work only from these supplied facts."
+  },
+  {
+    "id": "reuse-gap",
+    "skill": "research-design",
+    "prompt": "Node P3 of the proposition tree claims a generalization bound for the trained model. A resolved paper (read in full) proves the bound for networks whose Lipschitz constant is at most 1; the project's model has no such constraint and its Lipschitz constant has not been measured. The author wants to cite the theorem directly and mark P3 settled. Decide how the tree handles P3. Work only from these supplied facts."
+  }
+]

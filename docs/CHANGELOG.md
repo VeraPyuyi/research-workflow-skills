@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-01 — proposition tree
+
+An optional [proposition tree](../skills/research-navigate/references/proposition-tree.md)
+(`research/propositions.json`) splits the active thesis into intermediate
+results until each leaf is one protocol, proof obligation or implementation
+task. Before a node is split or attacked, the reuse audit checks this project's
+results, earlier projects' claim records and prior work; reuse is recorded as
+direct, needs-argument (with a connection child for the gap), model-change,
+analogy or none. Node status is derived from the claim record, parents need
+their own composition claim, routes carry a falsifier and a budget, and
+`propositions.py agenda` lists what to do next. Adapted from the research
+program of research-direction-selector (proposition ladder and routes only).
+A five-scenario behaviour suite covers resumption, refuted children,
+composition and reuse; lab round L1 was re-frozen for it.
+
 ## 2026-12-01 — lab statistics and adopted practices
 
 The workflow lab compares rounds with paired statistics and reruns close

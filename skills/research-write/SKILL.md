@@ -36,6 +36,9 @@ to organize title, abstract and headline contributions. Auxiliary theory,
 engineering and calibration stay in their justified roles. Assess whole-paper
 alignment at M4/M5 author-side; exclude private anchors/history from blind inputs.
 Do not strengthen claims merely to make them match the intended storyline.
+With a [proposition tree](../research-navigate/references/proposition-tree.md),
+headline claims come from supported top-level nodes; nodes settled by reuse are
+prior results with citations, not contributions.
 
 For a contribution-improvement round, consume its contribution audit and
 claim-evidence map with the approval record. Carry the round identity into the
