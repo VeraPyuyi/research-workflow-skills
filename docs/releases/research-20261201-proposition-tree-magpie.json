@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "workflow-release",
+  "receipt_id": "research-20261201-proposition-tree-magpie",
+  "status": "passed",
+  "bundle_digest": "sha256:de349b10ca26bec80a8707d514355f01eb09cfae4d3827015d4d23e0855c15fa",
+  "evidence_refs": [
+    "skills/research-navigate/references/proposition-tree.md",
+    "tests/test_propositions.py",
+    "tests/proposition-tree-scenarios.json",
+    "tests/test_record_checks.py",
+    "tests/test_workflow_lab.py",
+    "tests/test_behavior_eval.py",
+    ".github/workflows/ci.yml"
+  ],
+  "coverage": {
+    "unit_tests_run": 398,
+    "unit_tests_skipped": 1,
+    "validate_skills": "passed",
+    "validate_presentation_study": "passed with fetched data",
+    "check_links": "passed",
+    "platform": "linux, Python 3.13; paramiko not installed (remote client tested with mocks)",
+    "behavior_eval_runs": 0,
+    "live_paper_reviews": 0,
+    "end_to_end_projects": 0,
+    "limit": "offline code and consistency checks only; no model calls, no real research project"
+  }
+}

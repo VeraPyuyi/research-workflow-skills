@@ -33,6 +33,9 @@ only when that table changes. Separate:
 - `active_thesis`: the current question, intended contribution, evidence gap,
   connection to that theme and version. With in-theme delegation, evidence-backed
   changes within existing authority and resources can proceed autonomously.
+  When a [proposition tree](../research-navigate/references/proposition-tree.md)
+  exists, a new thesis version updates its `thesis_version`; review the nodes
+  its agenda lists under `reanchor`.
 
 Do not invent user confirmation or turn inferred preferences into hard boundaries.
 Missing history is an explicit provenance gap; continue clearly covered work.
