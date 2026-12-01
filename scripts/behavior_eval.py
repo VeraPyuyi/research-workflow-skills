@@ -63,7 +63,14 @@ def load_suites(names=None):
 
 
 def criteria_for(item, rubric):
-    own = rubric.get(item.get("id")) if isinstance(rubric, dict) else None
+    """The scenario's own criteria (rubric[id], rubric["criteria"][id] or rubric["cases"][id]),
+    else ([], shared rubric)."""
+    own = None
+    if isinstance(rubric, dict):
+        for table in (rubric, rubric.get("criteria"), rubric.get("cases")):
+            if isinstance(table, dict) and item.get("id") in table:
+                own = table[item.get("id")]
+                break
     if isinstance(own, list):
         return own, None
     if isinstance(own, str):

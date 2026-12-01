@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "contract_version": "1.10",
+  "contract_version": "1.11",
   "runtime_profile": "codex-native",
-  "release_id": "research-20261201-end-to-end-review-codex-native",
+  "release_id": "research-20261201-second-check-codex-native",
   "status": "candidate",
   "files": {
     "research-analyze/SKILL.md": "6e9cd322f9667377221ecee7452eac280c5876753c36fe24c742f016bfb79d80",
@@ -50,19 +50,19 @@
     "research-navigate/references/model-routing.json": "0bd79ae8df79b6872f5e565655e8f02969f02eec1fdec4ade77a279b4c1da541",
     "research-navigate/references/model-routing.md": "356eab0ddf80e974a73431ccf3945aa5b5604e738a8c36e8a767b6cde18231c4",
     "research-navigate/references/proposition-tree.md": "65bd8e1e8654b46db4a4f0308108b01069a50cacda32fc51372e6a7830b91ee1",
-    "research-navigate/references/records.md": "bf2d6729e94d62b61812db197fc15c5940b507482473c601c5f70ba9871fb4cb",
+    "research-navigate/references/records.md": "c202e0a4347db095d51694d4c961230dd66787fa7eec9638f3cd7d95d33b5bb8",
     "research-navigate/references/reuse-and-simplification.md": "4fa876f4479199d8cd5a77c66032025ee2d91f307caa088f1bfb63a37b7d8f4d",
     "research-navigate/references/stage-map.md": "08002e4a497e7f3650dadfbd11705e74c657ae9a27cdccd9e0160e59e1a54e0c",
     "research-navigate/references/workflow-contract.md": "d4f96ec6dd4f6775228aac780319155fbda488da1303544d9fbfb0cbdf120443",
     "research-navigate/references/workflow-extensions.md": "98d4a9df506107bd5ad6e5322943307e000dc1da7c1c33f6ac65d32ad2147443",
     "research-navigate/references/workflow-updates.md": "d82cf687d7652cb63fa5520f7f39cb7c39d29e6686caf74e1627ad749f3b6f97",
     "research-navigate/scripts/check_dispatch.py": "843177677df0815c965e78b2a4615a0647d8abca87a7b632cecf831015f65a44",
-    "research-navigate/scripts/check_records.py": "cede340eb7ff87b106b9e2b18db51701f2f7281bef50f54a7523dd700e31d80e",
+    "research-navigate/scripts/check_records.py": "67e7d1b4f88f6724ddb7f055f9b49c174e3c3f639894ec7a7debb19fc0a64b4d",
     "research-navigate/scripts/goal_recovery.py": "95915ecf6665251cc1283584102f54408c02d7487c70ce2db1e6b08855ece489",
     "research-navigate/scripts/jev_decide.py": "b0dc292ea577bb97da7bb91c91f9e0c24017296766f01e2f606e25a4f7b97c4b",
     "research-navigate/scripts/math_work.py": "a84fd20b172e802e1f1cf175cddbf77d84e08ec210926530d9b27c13cf079d3c",
     "research-navigate/scripts/model_identity.py": "dc47155d9fdaf65922f267ee071e43e4952802cb4a22eb6a8c78be4473402ac5",
-    "research-navigate/scripts/propositions.py": "d48685d66a822faa0d1f9d6962768d7d1d68be1739a78e3dbe429667b7dbe78a",
+    "research-navigate/scripts/propositions.py": "70b4d3ad57a309a96dea08309a8c6dcff5c3d3a5b3ed0be6948d8144ea539846",
     "research-navigate/scripts/reviewer_panel.py": "26c59e077aba95845bdb5f7ac195d9ded48b4ac17d2e496857badfb024df08a4",
     "research-navigate/scripts/workflow_release.py": "bf23b740a263525fcad437af0072571123f72bdd24e6d523d7237a4202ebcf10",
     "research-optimize/SKILL.md": "0dbeb6edf5b2c1803d79c6aad40dad1f54af415059335b2053964491e81d6e64",
@@ -107,7 +107,7 @@
     "research-write/scripts/claim_audit.py": "5897591170fd38feca11e3eaf8d864a59c2414ef41863e2c074c9138f81bff37"
   },
   "validation_receipts": [
-    "docs/releases/research-20261201-end-to-end-review-codex-native.json"
+    "docs/releases/research-20261201-second-check-codex-native.json"
   ],
-  "bundle_digest": "sha256:106d2ee96da68ecdcadc6fc857e36fd63f47da10bae36b07c144f93ff8057b78"
+  "bundle_digest": "sha256:42c9a83a1d174d0b70825eaf7a4b7e7b4036b3755fe3d7ee9827f3800d742cff"
 }

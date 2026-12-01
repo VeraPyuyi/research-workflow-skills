@@ -26,6 +26,16 @@ class BehaviorEvalTests(unittest.TestCase):
             self.assertTrue(criteria, item["id"])
             self.assertIsNone(shared)
 
+    def test_scenarios_with_per_case_rubrics_get_their_own_criteria(self):
+        suites = behavior_eval.load_suites()
+        per_case = ("analysis-iteration", "autonomy", "community", "goal-paper", "integrity", "proposition-tree",
+                    "core", "theory-first", "math-rsi", "research-focus", "routing")
+        for name in per_case:
+            items, rubric = suites[name]
+            for item in items:
+                with self.subTest(suite=name, scenario=item.get("id")):
+                    self.assertTrue(behavior_eval.criteria_for(item, rubric)[0])
+
     def test_plan_grade_summarize_round_trip(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

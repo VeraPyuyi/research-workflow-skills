@@ -178,6 +178,10 @@ class PropositionTreeTests(unittest.TestCase):
             (base / "propositions.json").write_text(json.dumps(broken))
             self.assertEqual(props.main(["check", "--project", tmp]), 1)
             self.assertTrue(any(p.startswith("propositions:") for p in records.check(tmp, "M1")))
+            (Path(tmp) / "plan").mkdir()
+            (Path(tmp) / "plan/tree.json").write_text(json.dumps(TREE))
+            (base / "STATE.json").write_text(json.dumps({"record_paths": {"propositions": "plan/tree.json"}}))
+            self.assertEqual(props.main(["check", "--project", tmp]), 0)
 
 
 if __name__ == "__main__":
