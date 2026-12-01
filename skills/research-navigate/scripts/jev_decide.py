@@ -204,9 +204,14 @@ def validate_reservation(reservation):
     require(spent + pending + sum(seen.values()) <= limit, "credit_budget_exceeded")
 
 
+OPTIMIZER_SHARES = {"within20": Fraction(1, 5), "lab-round": Fraction(1)}
+
+
 def validate_optimization(budget, reservation):
+    """Legacy project-embedded optimizer: 20% of the project budget. Lab round: its own approved budget."""
     fields(budget, {"state", "model", "time"})
-    require(budget["state"] == "within20", "optimizer_not_within20")
+    require(budget["state"] in OPTIMIZER_SHARES, "optimizer_not_within20")
+    share = OPTIMIZER_SHARES[budget["state"]]
     for dimension in ("model", "time"):
         row = budget[dimension]
         fields(row, {"approved", "spent", "pending", "active", "reservation"})
@@ -216,7 +221,7 @@ def validate_optimization(budget, reservation):
             require(values["reservation"] == budget_number(reservation["amount"]),
                     "optimizer_reservation_mismatch")
         require(sum(values[k] for k in ("spent", "pending", "active", "reservation"))
-                <= Fraction(1, 5) * values["approved"], "optimizer_budget_exceeded")
+                <= share * values["approved"], "optimizer_budget_exceeded")
 
 
 def validate_distribution(probabilities, keys):

@@ -41,8 +41,9 @@ declares what it may change (skills, or files inside skills) and runs only the
 scenarios of skills that can read those files, following links between skill
 files (a link to another skill's SKILL.md is a hand-off and is not followed),
 plus every protected scenario. One of the two previous rounds must have been a
-full round over every suite. Scenarios that declare no skill enter through
-research-navigate.
+full round over every suite. A scenario that declares no skill uses the skills
+its request names, else the skill its suite is named after, else
+research-navigate, the entry point.
 """
 import argparse
 from collections import defaultdict
@@ -82,6 +83,7 @@ CLEAR = 0.95
 MAX_MARGIN = 0.1
 FULL_EVERY = 3
 MD_LINK = re.compile(r"\]\(\s*<?([^)\s>#]+)")
+SKILL_NAME = re.compile(r"\bresearch-[a-z]+(?:-[a-z]+)*")
 SKILL_PATH = re.compile(r"(?:\.\./|skills/)(research-[a-z0-9-]+/[A-Za-z0-9_./-]+)")
 
 
@@ -143,8 +145,14 @@ def aggregate(events, min_projects=2):
 
 # ---------------------------------------------------------------- meta lock
 
-def is_meta(path):
+LAB_CONTROLS = ("lab/*/contract.json", "lab/*/criteria.json")
+
+
+def is_meta(path, round_id=None):
+    """Meta-layer path. With a round id, other rounds' controls do not count (rounds may be frozen in turn)."""
     path = path.replace("\\", "/")
+    if any(fnmatch.fnmatchcase(path, pattern) for pattern in LAB_CONTROLS):
+        return round_id is None or path in (f"lab/{round_id}/contract.json", f"lab/{round_id}/criteria.json")
     return any(fnmatch.fnmatchcase(path, pattern) for pattern in META_PATTERNS)
 
 
@@ -168,27 +176,28 @@ def controls_commit(root, round_id):
                 f"lab/{round_id}/contract.json", f"lab/{round_id}/criteria.json").strip()
 
 
-def meta_files(root):
+def meta_files(root, round_id=None):
     root = Path(root)
     files = set()
     for pattern in META_PATTERNS:
         matches = (root / pattern[:-2]).rglob("*") if pattern.endswith("/*") else root.glob(pattern)
-        files.update(p for p in matches if p.is_file() and p.suffix != ".pyc" and "__pycache__" not in p.parts)
+        files.update(p for p in matches if p.is_file() and p.suffix != ".pyc" and "__pycache__" not in p.parts
+                     and is_meta(p.relative_to(root).as_posix(), round_id))
     return sorted(files)
 
 
-def meta_digest(root=ROOT):
+def meta_digest(root=ROOT, round_id=None):
     root = Path(root)
     digest = hashlib.sha256()
-    for path in meta_files(root):
+    for path in meta_files(root, round_id):
         digest.update(f"{path.relative_to(root).as_posix()}\0{hashlib.sha256(path.read_bytes()).hexdigest()}\n"
                       .encode())
     return digest.hexdigest()
 
 
-def check_meta_lock(root, controls_ref, candidate_ref):
+def check_meta_lock(root, controls_ref, candidate_ref, round_id=None):
     problems = []
-    drift = [p for p in changed_paths(root, controls_ref) if is_meta(p)]
+    drift = [p for p in changed_paths(root, controls_ref) if is_meta(p, round_id)]
     if drift:
         problems.append(f"the working tree's meta layer differs from the frozen controls ({controls_ref[:12]}): "
                         + ", ".join(drift[:8]))
@@ -313,13 +322,24 @@ def affected_skills(targets, files, edges):
     return affected
 
 
-def scenario_skills(item):
-    return set(behavior_eval._skills(item)) or {ENTRY_SKILL}
+def scenario_skills(item, suite=None, known=()):
+    """Declared skills; else skills the request names; else the suite's namesake skill; else the entry skill."""
+    declared = set(behavior_eval._skills(item))
+    if declared:
+        return declared
+    named = {name for name in SKILL_NAME.findall(behavior_eval._prompt(item)) if name in known}
+    if named:
+        return named
+    return {suite} if suite in known else {ENTRY_SKILL}
 
 
-def select_scenarios(suites, affected):
+def known_skills(*skills_dirs):
+    return {p.name for d in skills_dirs for p in Path(d).iterdir() if p.is_dir()}
+
+
+def select_scenarios(suites, affected, known=()):
     return sorted(f"{suite}/{item.get('id')}" for suite, (items, _) in suites.items() for item in items
-                  if suite in PROTECTED_SUITES or scenario_skills(item) & affected)
+                  if suite in PROTECTED_SUITES or scenario_skills(item, suite, known) & affected)
 
 
 def full_round_missing(round_id, lab_dir):
@@ -344,12 +364,12 @@ def select(targets, suites=None, ref="WORKTREE", root=ROOT):
     targets = [_target(t) for t in targets]
     with tempfile.TemporaryDirectory() as tmp:
         export_skills(ref, tmp, root)
-        known = {p.name for p in (Path(tmp) / "skills").iterdir() if p.is_dir()}
+        known = known_skills(Path(tmp) / "skills")
         unknown = sorted({t for t in targets if t.split("/", 1)[0] not in known})
         if unknown:
             raise ValueError(f"targets outside the known skills: {', '.join(unknown)}")
         affected = affected_skills(targets, *link_graph(Path(tmp) / "skills"))
-    cases = select_scenarios(behavior_eval.load_suites(suites), affected)
+    cases = select_scenarios(behavior_eval.load_suites(suites), affected, known)
     return {"targets": sorted(targets), "affected_skills": sorted(affected),
             "cases": [{"id": key, "held_out": key.split("/", 1)[0] in PROTECTED_SUITES} for key in cases]}
 
@@ -379,7 +399,7 @@ def prepare(round_id, baseline_ref, candidate_ref, out, runs=3, suites=None, *, 
     if not controls_ref:
         raise ValueError(f"commit lab/{round_id}/contract.json and criteria.json first, or pass a controls ref")
     controls_ref = _git(root, "rev-parse", "--verify", controls_ref + "^{commit}").strip()
-    problems = check_meta_lock(root, controls_ref, candidate_ref)
+    problems = check_meta_lock(root, controls_ref, candidate_ref, round_id)
     if problems:
         raise ValueError("; ".join(problems) + ". Only the owner changes the meta layer, outside a round.")
     for side, ref in (("baseline", baseline_ref), ("candidate", candidate_ref)):
@@ -391,13 +411,14 @@ def prepare(round_id, baseline_ref, candidate_ref, out, runs=3, suites=None, *, 
                                    and text["added_lines"] <= text["removed_lines"] // 5):
         raise ValueError("an ablation must remove text: fewer words, and added lines at most a fifth of removed lines")
     loaded = behavior_eval.load_suites(suites)
+    known = known_skills(out / "baseline/skills", out / "candidate/skills")
     only, affected = None, None
     if scope == "targeted":
         outside = [f for f in text["changed_files"] if not _under(f, targets)]
         if outside:
             raise ValueError(f"the candidate changes files outside the declared targets: {', '.join(outside[:8])}")
         affected = affected_skills(targets, *link_graph(out / "baseline/skills", out / "candidate/skills"))
-        only = set(select_scenarios(loaded, affected))
+        only = set(select_scenarios(loaded, affected, known))
         if not only:
             raise ValueError("no scenario in the chosen suites exercises the targets")
     seed = int(hashlib.sha256(round_id.encode()).hexdigest()[:8], 16)
@@ -405,11 +426,13 @@ def prepare(round_id, baseline_ref, candidate_ref, out, runs=3, suites=None, *, 
                "controls_ref": controls_ref, "runs": runs, "scope": scope,
                "suites": sorted(suites) if suites else None, "targets": sorted(targets) if targets else None,
                "affected_skills": sorted(affected) if affected is not None else None,
-               "mode": mode, "margin": margin, "seed": seed, "meta_digest": meta_digest(root), "text": text}
+               "mode": mode, "margin": margin, "seed": seed, "meta_digest": meta_digest(root, round_id),
+               "text": text}
     for side in ("baseline", "candidate"):
         tasks = behavior_eval.plan(out / side, runs, suites, seed=seed,
                                    skills_root=(out / side / "skills").resolve().as_posix(),
-                                   conditions=("with_skill",), only=only, default_skills=(ENTRY_SKILL,))
+                                   conditions=("with_skill",), only=only,
+                                   default_skills=lambda suite, item: sorted(scenario_skills(item, suite, known)))
         summary[side] = {"tasks": len(tasks), "tasks_file": str(out / side / "tasks.jsonl")}
     (out / "round.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
@@ -474,7 +497,7 @@ def compare(baseline, candidate, min_runs=3, *, round_info=None, max_runs=12, dr
         raise ValueError("an ablation comparison needs the round's margin")
     seed = int(hashlib.sha256(str(round_info.get("round", "lab")).encode()).hexdigest()[:8], 16)
     problems, blocking, rerun, accepted = [], [], {}, []
-    if round_info.get("meta_digest") and round_info["meta_digest"] != meta_digest(root):
+    if round_info.get("meta_digest") and round_info["meta_digest"] != meta_digest(root, round_info.get("round")):
         problems.append("The meta layer changed after prepare; this round cannot be judged")
     if baseline.get("ungraded_tasks") or candidate.get("ungraded_tasks"):
         problems.append("Some tasks are ungraded")

@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-01 — end-to-end check after the lab and proposition-tree merges
+
+Ran a simulated lab round through every command (prepare, grade, summarize,
+compare, extend, compare) and the documented tree example through the records
+check, then fixed what the review found:
+
+- The lab's meta lock and digest count only the round's own controls, so
+  freezing the next round no longer breaks one in progress; candidates still
+  may not touch any round's controls.
+- Scenarios that declare no skill use the skills their request names or their
+  suite's namesake skill (research-focus cases now follow research-focus)
+  before falling back to research-navigate, in selection and in the planned
+  tasks alike.
+- The M5 score check requires the claim audit to have run with `--final`.
+- A claim resting only on cited sources needs no protocol, and from M4 its
+  sources must be resolved literature entries; `source_ids` is documented.
+- Remnants of the project-embedded optimizer: the shared record list,
+  model-routing budget note, the decision helper's optimization budget (new
+  `lab-round` state using the lab's own budget) and two autonomy scenarios now
+  match the lab design. The shared record list also names the proposition tree.
+- Lab round L1 re-frozen for these meta-layer changes.
+
 ## 2026-12-01 — proposition tree
 
 An optional [proposition tree](../skills/research-navigate/references/proposition-tree.md)

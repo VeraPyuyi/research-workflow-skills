@@ -281,10 +281,11 @@ match the registered fixed level; never invent another setting. Preserve actual
 served identity and model-family mappings for independence, including custom-tool
 variants of the same underlying model.
 
-Stage retrospectives use the existing handoff; they do not automatically dispatch
-Jev or a reviewer. Count optimizer calls under its bounded share of project model
-and time budgets, including in-flight reservations. Selection scores cannot
-publish a workflow version or pass a scientific review.
+Stage retrospectives use the existing handoff; they make no model calls and do
+not dispatch Jev or a reviewer. Workflow-lab rounds count their calls, including
+in-flight reservations, against the lab's own approved budget, never a research
+project's. Selection scores cannot publish a workflow version or pass a
+scientific review.
 
 A single coordinator must reconcile records, check capacity, reserve the task
 and then dispatch sequentially; workers can execute in parallel afterwards.
