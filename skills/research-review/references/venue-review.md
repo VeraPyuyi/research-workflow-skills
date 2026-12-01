@@ -158,7 +158,8 @@ python check_score.py --ledger <panel.json> --root <project> --calibration <cali
 
 It reads the saved reports, checks their hashes, digests and scores against the
 ledger, requires the whole registered panel, calibration and passing audits on
-the same manuscript digest, and lists every score. A passing result still
+the same manuscript digest (the claim audit run with `--final`), and lists
+every score. A passing result still
 requires resolution of submission-blocking findings and the user's own
 submission decision.
 

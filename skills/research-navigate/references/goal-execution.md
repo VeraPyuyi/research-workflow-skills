@@ -149,7 +149,7 @@ branches for the artifact and consolidate findings at the applicable node.
 
 | Node | Ready for concentrated checks | Coverage |
 | --- | --- | --- |
-| M1: research/protocol | Question, literature, theory prototype and protocol form a coherent proposal | Novelty/reuse conditions, assumptions, derivations, controls, budget, stopping conditions |
+| M1: research/protocol | Question, literature, theory prototype and protocol form a coherent proposal | Novelty/reuse conditions, assumptions, derivations, controls, budget, stopping conditions; the proposition tree with its reuse checks when one is kept |
 | M2: execution readiness | Measurement, baseline and core implementation are integrated | Relevant correctness/regression tests, data/metrics, one needed small end-to-end pilot, formal-run readiness |
 | M3: principal conclusions | Formal evidence or theory and analysis are available | Uncertainty, proofs/counterexamples, fairness, alternative explanations, claim/figure provenance |
 | M4: complete manuscript | Paper and intended reviewer attachments are complete | First fresh-context venue review |

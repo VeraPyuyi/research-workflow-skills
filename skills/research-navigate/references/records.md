@@ -53,8 +53,10 @@ research/
 `evaluator_sha256` (the `digest` field of `evaluator.lock` in force), `cost`.
 
 `analysis/claims.jsonl`: `claim_id`, `text`, `status` (`supported`, `limited`,
-`contradicted`, `unresolved`), `run_ids`, `values` (name to number),
-`uncertainty` (`type`, `level`, `n`), `protocol_sha256`, `deviations` (a list,
+`contradicted`, `unresolved`), `run_ids`, `source_ids` (literature ids, for a
+claim taken from prior work), `values` (name to number), `uncertainty` (`type`,
+`level`, `n`), `protocol_sha256` (required unless the claim rests only on
+sources), `deviations` (a list,
 empty when the analysis followed the protocol), `evidence_changed_decision`
 (which observation changed which decision, or `null`).
 
@@ -79,6 +81,6 @@ python scripts/propositions.py agenda --project <dir> --today <YYYY-MM-DD>
 locked protocol; M2 adds the evaluator lock; M3 adds run and claim ledgers
 whose claims cite completed, measured runs under the locked protocol and an
 unchanged evaluator; M4 and M5 add resolved literature for every source the
-manuscript cites. When `propositions.json` exists, every milestone also checks
+manuscript or a claim cites. When `propositions.json` exists, every milestone also checks
 the tree's structure and reuse records. It checks consistency of the records,
 not the science.

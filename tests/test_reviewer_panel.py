@@ -157,7 +157,7 @@ class ScoreFromReportsTests(unittest.TestCase):
             self.add(agent, actual, score)
         self.calibration = {'venue_profile': 'V1', 'lineages': {
             CAST['units'][k]: {'accepted_scores': [8, 7.5], 'rejected_scores': [5, 6]} for k in ('a', 'b')}}
-        self.audit = {'manuscript_sha256': self.DIGEST, 'passed': True}
+        self.audit = {'manuscript_sha256': self.DIGEST, 'passed': True, 'final': True}
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -179,6 +179,8 @@ class ScoreFromReportsTests(unittest.TestCase):
         self.assertEqual(self.run_check()['status'], 'met', self.run_check()['problems'])
         self.assertEqual(self.run_check(calibration=None)['status'], 'outstanding')
         self.assertEqual(self.run_check(claim_audit=None)['status'], 'outstanding')
+        draft = dict(self.audit, final=False)
+        self.assertEqual(self.run_check(claim_audit=draft)['status'], 'outstanding')
         self.assertEqual(self.run_check(refs={'manuscript_sha256': 'b' * 64, 'passed': True})['status'],
                          'outstanding')
 

@@ -184,6 +184,10 @@ def check(tree, claims, literature, project="."):
                 route = routes.get(node.get("route"))
                 if route is None or route.get("node") != parent:
                     errors.append(f"{nid}: route must be a route on its parent {parent}")
+        for field in ("depends_on", "claim_ids"):
+            if not isinstance(node.get(field, []), list):
+                errors.append(f"{nid}: {field} must be a list")
+                node[field] = []
         for dep in node.get("depends_on") or []:
             if dep not in nodes:
                 errors.append(f"{nid}: depends on unknown node {dep}")

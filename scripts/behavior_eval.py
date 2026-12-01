@@ -74,7 +74,8 @@ def criteria_for(item, rubric):
 def plan(out, runs, names=None, seed=0, skills_root="skills", conditions=("with_skill", "without_skill"),
          only=None, default_skills=()):
     """skills_root lets the workflow lab point with_skill tasks at a baseline or candidate suite;
-    only restricts the plan to "suite/id" keys; default_skills load for scenarios that declare none."""
+    only restricts the plan to "suite/id" keys; default_skills (a list, or a function of suite and
+    scenario) load for scenarios that declare none."""
     out.mkdir(parents=True, exist_ok=True)
     tasks = []
     for suite, (items, rubric) in load_suites(names).items():
@@ -88,7 +89,9 @@ def plan(out, runs, names=None, seed=0, skills_root="skills", conditions=("with_
                         "task_id": hashlib.sha256(key.encode()).hexdigest()[:16],
                         "suite": suite, "scenario": item.get("id"), "condition": condition, "run": run,
                         "prompt": _prompt(item),
-                        "skills": ([f"{skills_root}/{s}/SKILL.md" for s in (_skills(item) or default_skills)]
+                        "skills": ([f"{skills_root}/{s}/SKILL.md" for s in (
+                                       _skills(item) or (default_skills(suite, item) if callable(default_skills)
+                                                         else default_skills))]
                                    if condition == "with_skill" else []),
                         "instructions": ("Answer the request as the research agent. Use only the listed skills."
                                          if condition == "with_skill" else
