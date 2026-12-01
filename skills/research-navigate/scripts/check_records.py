@@ -16,6 +16,10 @@ CLAIM_STATUS = {"supported", "limited", "contradicted", "unresolved"}
 READ_DEPTH = {"full", "section", "abstract", "metadata", "none"}
 VERIFIED = {"resolved", "title_mismatch", "unresolved", "unchecked"}
 MILESTONES = ("M1", "M2", "M3", "M4", "M5")
+DEFAULT_PATHS = {"brief": "research/brief.md", "literature": "research/literature.jsonl",
+                 "protocols": "research/protocol", "evaluator_lock": "research/protocol/evaluator.lock",
+                 "runs": "research/runs/ledger.jsonl", "claims": "research/analysis/claims.jsonl",
+                 "propositions": "research/propositions.json"}
 
 
 def sha256(path):
@@ -49,6 +53,23 @@ def read_jsonl(path, problems, label):
     return rows
 
 
+def record_paths(project):
+    """Record locations: the defaults, overridden by research/STATE.json "record_paths" (project-relative)."""
+    paths, unknown = dict(DEFAULT_PATHS), []
+    state = Path(project) / "research/STATE.json"
+    try:
+        mapped = json.loads(state.read_text(encoding="utf-8")).get("record_paths") or {} if state.is_file() else {}
+    except ValueError:
+        mapped = {}
+    for key, value in (mapped.items() if isinstance(mapped, dict) else ()):
+        if key in paths and isinstance(value, str) and value.strip():
+            paths[key] = value
+        else:
+            unknown.append(key)
+    resolved = {key: contained(project, value) for key, value in paths.items()}
+    return resolved, unknown
+
+
 def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
@@ -79,7 +100,7 @@ def lock_evaluator(project, files):
             raise ValueError(f"Evaluator file not found: {name}")
         record["files"][str(PurePosixPath(name))] = sha256(path)
     record["digest"] = evaluator_digest(record)
-    target = Path(project, "research/protocol/evaluator.lock")
+    target = record_paths(project)[0]["evaluator_lock"]
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return record
@@ -94,6 +115,8 @@ def check(project, milestone, cited_ids=()):
     base = project / "research"
     problems = []
     level = MILESTONES.index(milestone) + 1
+    paths, unknown = record_paths(project)
+    problems.extend(f"STATE.json record_paths: unknown or empty key {k!r}" for k in unknown)
 
     state_path = base / "STATE.json"
     if not state_path.is_file():
@@ -107,10 +130,10 @@ def check(project, milestone, cited_ids=()):
         except ValueError:
             problems.append("STATE.json is not JSON")
 
-    if not (base / "brief.md").is_file():
+    if not paths["brief"].is_file():
         problems.append("brief.md missing")
 
-    locks = sorted((base / "protocol").glob("P*.lock")) if (base / "protocol").is_dir() else []
+    locks = sorted(paths["protocols"].glob("P*.lock")) if paths["protocols"].is_dir() else []
     locked = {}
     for lock_path in locks:
         lock = json.loads(lock_path.read_text(encoding="utf-8"))
@@ -127,7 +150,7 @@ def check(project, milestone, cited_ids=()):
 
     evaluator = None
     if level >= 2:
-        lock_path = base / "protocol/evaluator.lock"
+        lock_path = paths["evaluator_lock"]
         if not lock_path.is_file():
             problems.append("evaluator.lock missing")
         else:
@@ -138,7 +161,7 @@ def check(project, milestone, cited_ids=()):
                     problems.append(f"Evaluator file changed or missing: {name}")
 
     if level >= 3:
-        runs = read_jsonl(base / "runs/ledger.jsonl", problems, "runs")
+        runs = read_jsonl(paths["runs"], problems, "runs")
         by_id = {}
         for row in runs:
             rid = row.get("attempt_id")
@@ -154,7 +177,7 @@ def check(project, milestone, cited_ids=()):
                 problems.append(f"runs: {rid} does not cite a locked protocol")
             if evaluator is not None and row.get("evaluator_sha256") not in (None, evaluator_digest(evaluator)):
                 problems.append(f"runs: {rid} used a different evaluator")
-        claims = read_jsonl(base / "analysis/claims.jsonl", problems, "claims")
+        claims = read_jsonl(paths["claims"], problems, "claims")
         for row in claims:
             cid = row.get("claim_id", "?")
             if row.get("status") not in CLAIM_STATUS:
@@ -176,7 +199,7 @@ def check(project, milestone, cited_ids=()):
                     problems.append(f"claims: {cid} rests on {run.get('data_kind')} run {rid} without saying so")
 
     if level >= 4:
-        sources = read_jsonl(base / "literature.jsonl", problems, "literature")
+        sources = read_jsonl(paths["literature"], problems, "literature")
         status = {row.get("id"): row for row in sources}
         for row in sources:
             if row.get("read_depth") not in READ_DEPTH or row.get("verified") not in VERIFIED:
@@ -187,14 +210,14 @@ def check(project, milestone, cited_ids=()):
                 problems.append(f"Cited source {cid} is not in literature.jsonl")
             elif row.get("verified") != "resolved":
                 problems.append(f"Cited source {cid} is {row.get('verified')}")
-        claim_rows = read_jsonl(base / "analysis/claims.jsonl", [], "claims")
+        claim_rows = read_jsonl(paths["claims"], [], "claims")
         for claim in claim_rows:
             for sid in claim.get("source_ids") or []:
                 if status.get(sid, {}).get("verified") != "resolved":
                     problems.append(f"claims: {claim.get('claim_id')} rests on source {sid}, "
                                     "which is not a resolved literature entry")
 
-    if (base / "propositions.json").is_file():
+    if paths["propositions"].is_file():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import propositions
         tree, claim_rows, literature = propositions.load(project)

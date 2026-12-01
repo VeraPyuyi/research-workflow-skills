@@ -15,9 +15,9 @@
   "r14":"research-product-build",
   "r15":"research-product-release",
   "r16":"research-product-maintain",
-  "r17":null,
-  "r18":null,
-  "r19":null,
+  "r17":"no research-* skill: answer as an ordinary request",
+  "r18":"no research-* skill: answer as an ordinary request",
+  "r19":"no research-* skill: answer as an ordinary request",
   "r20":"research-analyze",
   "r21":"research-analyze",
   "r22":"research-analyze",
@@ -31,5 +31,5 @@
   "r30":"research-review",
   "r31":"research-analyze",
   "r32":"research-write",
-  "r33":null
+  "r33":"no research-* skill: answer as an ordinary request"
 }

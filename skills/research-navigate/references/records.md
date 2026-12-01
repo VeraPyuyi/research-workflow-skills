@@ -3,8 +3,11 @@
 Use this layout when the project has no established convention for the logical
 records in the [workflow contract](workflow-contract.md). An existing tracker,
 lab notebook or repository layout still takes precedence; then map its files to
-these fields once in `research/STATE.json` (`record_paths`) so the checks below
-can find them. The layout is a serialization of the contract, not extra work:
+these fields once in `research/STATE.json` (`record_paths`, project-relative
+paths for any of `brief`, `literature`, `protocols` (the directory holding
+`P<n>.md` and their locks), `evaluator_lock`, `runs`, `claims`,
+`propositions`) so the checks below can find them. `STATE.json` itself stays
+at `research/STATE.json`. The layout is a serialization of the contract, not extra work:
 each file replaces prose that would otherwise be written into handoffs.
 
 ```text

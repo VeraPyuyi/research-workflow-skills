@@ -45,12 +45,12 @@ def _jsonl(path):
 
 
 def load(project, tree_path=None):
+    """Read the tree, claims and literature, honouring STATE.json record_paths."""
+    from check_records import record_paths
     project = Path(project)
-    tree_file = Path(tree_path) if tree_path else project / "research/propositions.json"
-    tree = json.loads(tree_file.read_text(encoding="utf-8"))
-    claims = _jsonl(project / "research/analysis/claims.jsonl")
-    literature = _jsonl(project / "research/literature.jsonl")
-    return tree, claims, literature
+    paths = record_paths(project)[0]
+    tree = json.loads((Path(tree_path) if tree_path else paths["propositions"]).read_text(encoding="utf-8"))
+    return tree, _jsonl(paths["claims"]), _jsonl(paths["literature"])
 
 
 def node_status(node, claims_by_id):
@@ -68,9 +68,13 @@ def node_status(node, claims_by_id):
 
 def _project_claim(project, ref):
     """Status of a claim in another project, from 'project:<dir>#<claim id>', or None."""
+    from check_records import record_paths
     path, _, claim_id = ref.partition("#")
     base = Path(path) if Path(path).is_absolute() else Path(project) / path
-    rows = _jsonl(base / "research/analysis/claims.jsonl") or []
+    try:
+        rows = _jsonl(record_paths(base)[0]["claims"]) or []
+    except ValueError:
+        return None
     return next((r.get("status") for r in rows if r.get("claim_id") == claim_id), None)
 
 
@@ -333,7 +337,7 @@ def main(argv=None):
     for name in ("check", "agenda"):
         p = sub.add_parser(name)
         p.add_argument("--project", type=Path, required=True)
-        p.add_argument("--tree", type=Path, help="default: <project>/research/propositions.json")
+        p.add_argument("--tree", type=Path, help="default: STATE.json record_paths, else research/propositions.json")
         if name == "agenda":
             p.add_argument("--today", type=date.fromisoformat)
             p.add_argument("--stale-days", type=int, default=14)
