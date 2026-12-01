@@ -80,6 +80,23 @@ class RecordCheckTests(unittest.TestCase):
         jsonl(self.p / "research/literature.jsonl", [dict(id="smith2020", read_depth="full", verified="resolved")])
         self.assertEqual(records.check(self.p, "M4"), [])
 
+    def test_record_paths_in_state_relocate_the_records(self):
+        base = self.p / "research"
+        (self.p / "notes").mkdir()
+        (base / "analysis/claims.jsonl").rename(self.p / "notes/claims.jsonl")
+        (base / "runs/ledger.jsonl").rename(self.p / "notes/runs.jsonl")
+        self.assertTrue(any("missing" in x for x in records.check(self.p, "M3")))
+        state = json.loads((base / "STATE.json").read_text())
+        state["record_paths"] = {"claims": "notes/claims.jsonl", "runs": "notes/runs.jsonl"}
+        (base / "STATE.json").write_text(json.dumps(state))
+        self.assertEqual(records.check(self.p, "M3"), [])
+        state["record_paths"]["evaluator_lock"] = "notes/evaluator.lock"
+        state["record_paths"]["ledger"] = "notes/runs.jsonl"
+        (base / "STATE.json").write_text(json.dumps(state))
+        records.lock_evaluator(self.p, ["eval.py"])
+        self.assertTrue((self.p / "notes/evaluator.lock").is_file())
+        self.assertEqual(records.check(self.p, "M3"), ["STATE.json record_paths: unknown or empty key 'ledger'"])
+
     def test_synthetic_runs_must_be_declared(self):
         jsonl(self.p / "research/runs/ledger.jsonl",
               [dict(attempt_id="r1", protocol_sha256=self.lock["sha256"], status="completed",
