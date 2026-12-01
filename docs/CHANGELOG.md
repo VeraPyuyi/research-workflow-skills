@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02 — string author fields in reference checks
+
+`verify_refs.py` compared the first character of a one-string author field
+("Kim, Garg, et al.") as a surname and reported matching titles as
+`title_mismatch`; it now splits such fields on "and" and ";" and compares
+the first author's surname (ported from magpie #17). Release rebuilt for the
+changed script.
+
 ## 2026-12-01 — cleanup
 
 Removed files nothing reads or links to: `tests/model-collaboration-smoke.json`

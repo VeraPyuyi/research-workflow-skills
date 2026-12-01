@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "contract_version": "1.11",
+  "contract_version": "1.12",
   "runtime_profile": "codex-native",
-  "release_id": "research-20261201-second-check-codex-native",
+  "release_id": "research-20261202-verify-refs-codex-native",
   "status": "candidate",
   "files": {
     "research-analyze/SKILL.md": "6e9cd322f9667377221ecee7452eac280c5876753c36fe24c742f016bfb79d80",
@@ -92,7 +92,7 @@
     "research-survey/SKILL.md": "85be304e76413d8b4e5d3457019db492b075d7b31736ffe45899406f51792bf4",
     "research-survey/agents/openai.yaml": "67d91c44aa95aee1ef66da39a0c909c8b77dfa2ee30276e8e2e33194d3aa28ad",
     "research-survey/references/cross-domain-survey.md": "4886b4f3c3ce1efb45af54eee929f1b354ecd275da6602bd695dd3e7503c5285",
-    "research-survey/scripts/verify_refs.py": "354d747f214f5853e8d71e1fb69b5339041addde799b65e706cb2b5982989815",
+    "research-survey/scripts/verify_refs.py": "78a9c8d5c6f98a96844ed1c4341be56cb997992efb01d7a47c028671e24c04d2",
     "research-write/SKILL.md": "60dec2721dcfe8366177df15c479426ccdde6b733f11418dfb971b5838fc2e75",
     "research-write/agents/openai.yaml": "806ee13e0339ee23b4a36504d0eec844573be96913feff7bf13aa4c1a17485c6",
     "research-write/references/argument-and-figure-contract.md": "684e114b733898ddd0a57298df90feb3b2c3ffd1a9748ec6336dffae2c745d37",
@@ -107,7 +107,7 @@
     "research-write/scripts/claim_audit.py": "5897591170fd38feca11e3eaf8d864a59c2414ef41863e2c074c9138f81bff37"
   },
   "validation_receipts": [
-    "docs/releases/research-20261201-second-check-codex-native.json"
+    "docs/releases/research-20261202-verify-refs-codex-native.json"
   ],
-  "bundle_digest": "sha256:42c9a83a1d174d0b70825eaf7a4b7e7b4036b3755fe3d7ee9827f3800d742cff"
+  "bundle_digest": "sha256:0970c2d54a3e8c4a52a8ad55b3e42459b833cab95a7aef51df5e08afcf6e21c3"
 }
