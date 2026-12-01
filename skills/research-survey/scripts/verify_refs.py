@@ -151,10 +151,18 @@ class Resolver:
                 for w in data.get("results", [])]
 
 
+def author_list(authors):
+    """A literature record may hold authors as a list or as one string ("Kim, Garg, et al."
+    or "Kim and Garg"); indexing a string would compare its first character as a surname."""
+    if isinstance(authors, str):
+        authors = [a for a in re.split(r"\s+and\s+|;", authors) if a.strip()]
+    return authors or []
+
+
 def matches(entry, candidate):
     if not similar(entry.get("title"), candidate.get("title")):
         return False
-    authors, found = entry.get("authors") or [], candidate.get("authors") or []
+    authors, found = author_list(entry.get("authors")), candidate.get("authors") or []
     if authors and found:
         return surname(authors[0]) in {surname(a) for a in found[:max(3, len(authors))]}
     return True

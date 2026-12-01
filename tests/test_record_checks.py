@@ -168,6 +168,16 @@ class VerifyRefsTests(unittest.TestCase):
         self.assertEqual(report["entries"][0]["status"], "unchecked")
         self.assertFalse(report["passed"])
 
+    def test_string_authors_are_compared_by_first_surname(self):
+        # regression: a one-string author field was indexed character by character
+        for authors in ("Vaswani, Shazeer, et al.", "Ashish Vaswani and Noam Shazeer"):
+            entry = {"id": "x", "title": "Attention Is All You Need", "authors": authors,
+                     "arxiv": "1706.03762"}
+            self.assertEqual(refs.verify(entry, self.resolver)["status"], "resolved", authors)
+        entry = {"id": "y", "title": "Attention Is All You Need", "authors": "Someone Else",
+                 "arxiv": "1706.03762"}
+        self.assertEqual(refs.verify(entry, self.resolver)["status"], "title_mismatch")
+
     def test_author_mismatch_is_not_resolved(self):
         entry = {"id": "x", "title": "Attention Is All You Need", "authors": ["Someone Else"],
                  "arxiv": "1706.03762"}
