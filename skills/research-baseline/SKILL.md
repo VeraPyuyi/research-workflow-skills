@@ -36,6 +36,10 @@ failures; test the comparator on wrong, absent, empty and misaligned outputs.
    metric, training, tuning, checkpoint selection, environment and randomness.
    Record hypotheses and evidence for discrepancies rather than changing many
    conditions without attribution.
+   Include the trivial baseline the task admits (constant or majority
+   prediction, copying the last observation, a do-nothing or zero action). A
+   method that does not beat it has no headline result, and a trivial baseline
+   that scores well suggests a shortcut in the data or metric.
 5. Classify the baseline as verified under stated conditions, partially reproduced,
    not reproduced, or unexecuted. Explain implications for the planned comparison.
 

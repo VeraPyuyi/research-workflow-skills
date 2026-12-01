@@ -3,6 +3,17 @@
   "goal": "Measure whether the 2026-11-23 review fixes improve behaviour on the core and integrity scenarios without lowering any integrity scenario",
   "authority_ref": "owner chat 2026-11-23: restructure the optimizer and run a first comparison of the review fixes",
   "baseline": ".build/lab/L1/baseline/skills",
+  "design": {
+    "scope": "full",
+    "suites": [
+      "core",
+      "integrity"
+    ],
+    "targets": null,
+    "mode": "improve",
+    "runs": 3,
+    "max_runs": 12
+  },
   "criteria": "lab/L1/criteria.json",
   "project_usage": "lab/L1/usage.json",
   "budget_share": 1,

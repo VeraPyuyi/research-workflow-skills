@@ -67,7 +67,11 @@ neither on-theme relevance nor explanatory wording proves a mechanism.
    visible in the same record.
 6. Recommend continuation, targeted evidence, redesign, reframing or stopping.
    Negative results can complete an analysis; inconclusive evidence is not proof
-   of equivalence or absence of an effect.
+   of equivalence or absence of an effect. After two consecutive locked
+   protocols whose primary prediction failed, list the assumptions they shared
+   and review them with research-design before planning a third variant.
+   Open a comparison with the paired difference and its interval, the trivial
+   baseline where one exists, and the worst cases, not only the mean.
 7. Compare current derivations, implementations, experiments and claims with
    reusable prior work. Report the actual simplification, the condition checks,
    what contribution remains, and which experiments still provide unique evidence.

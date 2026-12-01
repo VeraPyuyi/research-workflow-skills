@@ -49,19 +49,22 @@ repository, not in a research project. Follow [the workflow lab](references/work
    `scripts/workflow_lab.py aggregate`. Work only on a weakness that recurs in at
    least two projects or that has a replayable trace. One project's anecdote is
    not a reason to change shared behaviour.
-2. **Freeze controls.** Before writing any candidate, freeze the lab contract,
-   the evaluation suites (core scenarios, integrity traps, replay cases built
-   from traces) and the criteria, outside every candidate directory. Integrity
+2. **Freeze controls.** Before writing any candidate, commit the lab contract
+   (with the round's scope, targets and mode) and the criteria. Integrity
    and replay suites are protected: no candidate may lower their pass rate.
+   Prefer an ablation (delete or narrow a rule) to adding text.
 3. **Candidates.** At most three per round, one revision each, developed in
    isolation from the baseline, with costs reserved and settled through
-   [the state helper](references/optimization-protocol.md). A candidate never
-   judges itself and never edits the frozen criteria.
-4. **Evaluate.** `workflow_lab.py prepare` exports baseline and candidate suites
-   and plans the same scenarios for both, at least three runs each; the host
-   runs them in fresh agents; a grader of a different lineage grades them
-   blind to which side produced an answer; `workflow_lab.py compare` decides
-   eligibility (more passes on average, no protected regression, enough runs).
+   [the state helper](references/optimization-protocol.md). A candidate edits
+   only skill files within its targets. It never judges itself.
+4. **Evaluate.** `workflow_lab.py prepare` checks the meta-layer lock, exports
+   both suites and plans the same scenarios for both (all of them in a full
+   round; those exercising the targets plus every protected one in a targeted
+   round), at least three runs each; the host runs them in fresh agents; a
+   grader of a different lineage grades them blind to which side produced an
+   answer; `workflow_lab.py compare` pairs the scenarios and decides: eligible,
+   needs more runs (3 -> 6 -> 12, never a wider tolerance), rejected or
+   incomplete. Every third round at least is a full round over every suite.
    When these runs use more than one model, read
    [model routing](../research-navigate/references/model-routing.md) and the
    [shared contract](../research-navigate/references/workflow-contract.md).
@@ -69,6 +72,11 @@ repository, not in a research project. Follow [the workflow lab](references/work
    evaluation artifacts. The state helper records eligibility; the owner
    approves publication; the release tools install it, keeping the previous
    version for rollback. At most one publication per round.
+
+**Meta layer.** The lab scripts, evaluation suites and rubrics, this skill and
+each round's frozen controls are changed only by the owner, outside any round;
+`prepare` and `compare` refuse a round in which they changed. No round may
+propose a change to this skill, so the optimizer never optimizes itself.
 
 If a candidate would change scientific assumptions, evidence standards or
 authorization rules, treat it as a change to the research contract and give it

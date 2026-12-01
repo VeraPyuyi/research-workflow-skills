@@ -393,7 +393,7 @@ inspection of rendered and unsupported content remains required.
 [Goal/content-audit validation](docs/goal-leakage-validation-20261025.md) distinguishes offline acceptance from pending live recovery.
 
 
-Dated release notes are in [docs/CHANGELOG.md](docs/CHANGELOG.md).
+Dated release notes are in [docs/CHANGELOG.md](docs/CHANGELOG.md); contribution rules (lab rounds, the meta-layer lock, review findings as regression tests) are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
