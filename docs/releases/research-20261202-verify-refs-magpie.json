@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "workflow-release",
+  "receipt_id": "research-20261202-verify-refs-magpie",
+  "status": "passed",
+  "bundle_digest": "sha256:834ba30a10e22bd3e94ac486329fced4492d794042dba3b32e2cc78beaec4b53",
+  "evidence_refs": [
+    "docs/CHANGELOG.md",
+    "tests/test_record_checks.py",
+    "tests/test_behavior_eval.py",
+    ".github/workflows/ci.yml"
+  ],
+  "coverage": {
+    "unit_tests_run": 405,
+    "unit_tests_skipped": 1,
+    "validate_skills": "passed",
+    "validate_presentation_study": "passed with fetched data",
+    "check_links": "passed",
+    "platform": "linux, Python 3.13; paramiko not installed (remote client tested with mocks)",
+    "behavior_eval_runs": 0,
+    "live_paper_reviews": 0,
+    "end_to_end_projects": 0,
+    "limit": "offline code and consistency checks only; no model calls, no real research project"
+  }
+}
