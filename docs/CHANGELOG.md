@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-01 — second end-to-end check
+
+Fresh clones of both branches from GitHub ran the README commands, every
+script's help and every documented command and flag (51 on magpie, 44 on
+codex-native) against the scripts. Fixes:
+
+- `research/STATE.json` `record_paths` was documented but ignored; the records
+  check, `lock-evaluator` and the proposition tree now honour it (`brief`,
+  `literature`, `protocols`, `evaluator_lock`, `runs`, `claims`,
+  `propositions`) and report unknown keys.
+- The behaviour evaluator found per-case criteria only at the rubric's top
+  level, so the autonomy, goal-paper, math-rsi and research-focus graders
+  received every case's criteria; it now also looks under `criteria` and
+  `cases`. Four routing cases without an expected skill now say so.
+- Lab round L1 re-frozen for these meta-layer changes.
+
 ## 2026-12-01 — end-to-end check after the lab and proposition-tree merges
 
 Ran a simulated lab round through every command (prepare, grade, summarize,
