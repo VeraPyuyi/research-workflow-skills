@@ -43,6 +43,12 @@ Retain both agreement and disagreement with the prediction for analysis.
 4. Inspect the environment's real query, timeout and stopping controls. Do not
    promise automatic cancellation or a hard spending cap without such capability.
 
+For trajectory, world-model, RL, or counterfactual rollout datasets stored as
+`.npz` splits, run [data_shortcut_probe.py](scripts/data_shortcut_probe.py)
+before launching GPU training to verify that closed-loop action-only ridge $R^2$
+and action-displacement correlations do not leak state drift asymmetrically
+between training and evaluation splits.
+
 ## Run the bounded plan
 
 Reuse valid M1/M2 coverage and an already adequate pilot. Run a small validity pilot

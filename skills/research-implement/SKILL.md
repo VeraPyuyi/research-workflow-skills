@@ -61,6 +61,14 @@ the change as stale until design approves the change and affected runs are
 repeated. Keep a validation or test split that method development never reads
 when the protocol defines one; report when no such split exists.
 
+When delegating implementation edits to a coding worker, capture a workspace
+snapshot before dispatch and verify post-worker SHA-256 file diffs, protected
+paths, bytecode hygiene, AST anti-sabotage rules, and host-side `unittest` or
+`pytest` plus holdout checks with
+[accept_worker_deliverable.py](scripts/accept_worker_deliverable.py). On Windows
+hosts running sandboxed Codex workers, follow
+[Windows sandbox verification](../research-navigate/references/hosts/codex-windows-sandbox.md).
+
 ## Deliver and finish
 
 Deliver the actual implementation and configuration, interfaces/run instructions,

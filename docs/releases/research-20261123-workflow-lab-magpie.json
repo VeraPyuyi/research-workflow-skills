@@ -3,7 +3,7 @@
   "scope": "workflow-release",
   "receipt_id": "research-20261123-workflow-lab-magpie",
   "status": "passed",
-  "bundle_digest": "sha256:13440efe6cb06af1b264f654cec7467c8d08017946393d5cc124c6775ae4a9dd",
+  "bundle_digest": "sha256:de0e490d4067746e922f9db8060e93af0a12bcf6ab2ded97b88ba3cf791bb216",
   "evidence_refs": [
     "skills/research-optimize/SKILL.md",
     "skills/research-optimize/references/workflow-lab.md",
