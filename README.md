@@ -4,7 +4,7 @@ Eighteen portable research workflows for LLM, Agent, DL, RL, causality and usefu
 research products. The runtime profile is `codex-native`. Install the whole suite:
 stage skills share sibling-relative scientific contracts and references.
 
-> **Status:** the scripts and control logic have 360+ offline tests, but the
+> **Status:** the scripts and control logic have nearly 400 offline tests, but the
 > suite has not yet run a real paper project end to end, and the behaviour A/B
 > evaluation runner has no results yet. See "Validate and use portable configuration".
 

@@ -151,6 +151,9 @@ class PropositionTreeTests(unittest.TestCase):
         node(tree, "P2")["route"] = "R2"
         self.assertTrue(any("route on its parent" in e for e in run(tree)[0]))
         self.assertTrue(any("unknown claim" in e for e in run(claims=[])[0]))
+        tree = copy.deepcopy(TREE)
+        node(tree, "P1")["claim_ids"] = "C1"
+        self.assertTrue(any("must be a list" in e for e in run(tree)[0]))
 
     def test_route_health_and_reanchoring(self):
         result = run(today=date(2026, 12, 21))[2]

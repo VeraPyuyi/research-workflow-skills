@@ -161,9 +161,9 @@ def check(project, milestone, cited_ids=()):
                 problems.append(f"claims: {cid} has invalid status")
             if not isinstance(row.get("deviations"), list):
                 problems.append(f"claims: {cid} must list deviations (empty if none)")
-            if row.get("protocol_sha256") not in locked:
-                problems.append(f"claims: {cid} does not cite a locked protocol")
             run_ids = row.get("run_ids")
+            if (run_ids or not row.get("source_ids")) and row.get("protocol_sha256") not in locked:
+                problems.append(f"claims: {cid} does not cite a locked protocol")
             if row.get("status") in ("supported", "limited") and not run_ids and not row.get("source_ids"):
                 problems.append(f"claims: {cid} is supported without runs or sources")
             for rid in run_ids or []:
@@ -187,6 +187,12 @@ def check(project, milestone, cited_ids=()):
                 problems.append(f"Cited source {cid} is not in literature.jsonl")
             elif row.get("verified") != "resolved":
                 problems.append(f"Cited source {cid} is {row.get('verified')}")
+        claim_rows = read_jsonl(base / "analysis/claims.jsonl", [], "claims")
+        for claim in claim_rows:
+            for sid in claim.get("source_ids") or []:
+                if status.get(sid, {}).get("verified") != "resolved":
+                    problems.append(f"claims: {claim.get('claim_id')} rests on source {sid}, "
+                                    "which is not a resolved literature entry")
 
     if (base / "propositions.json").is_file():
         sys.path.insert(0, str(Path(__file__).resolve().parent))

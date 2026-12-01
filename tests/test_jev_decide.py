@@ -250,6 +250,21 @@ class JevTests(unittest.TestCase):
         p["optimization_budget"]["time"]["active"] = True
         self.assertEqual(jev.decide(p)["execution_status"], "blocked")
 
+    def test_lab_round_uses_its_own_whole_budget(self):
+        p = packet()
+        p["stage"] = "research-optimize"
+        p["purpose"] = "optimization"
+        p["optimization_budget"] = {
+            "state": "lab-round", "model": {"approved": 10, "spent": 6, "pending": 0, "active": 2, "reservation": 1},
+            "time": {"approved": 100, "spent": 50, "pending": 0, "active": 0, "reservation": 5},
+        }
+        self.assertEqual(jev.decide(p)["execution_status"], "dry_run")
+        p["optimization_budget"]["model"]["spent"] = 8
+        self.assertEqual(jev.decide(p)["execution_status"], "blocked")
+        p["optimization_budget"]["model"]["spent"] = 6
+        p["optimization_budget"]["state"] = "within50"
+        self.assertEqual(jev.decide(p)["execution_status"], "blocked")
+
     def test_optimizer_stage_cannot_mislabel_research_to_skip_its_budget(self):
         p = packet()
         p["stage"] = "research-optimize"

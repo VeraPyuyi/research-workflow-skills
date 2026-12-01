@@ -196,7 +196,7 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(result["controls_ref"], git(self.root, "rev-parse", "HEAD").strip())
         self.assertEqual(result["text"]["changed_skills"], ["research-survey"])
         self.assertEqual(result["text"]["added_lines"], 1)
-        self.assertEqual(result["meta_digest"], lab.meta_digest(self.root))
+        self.assertEqual(result["meta_digest"], lab.meta_digest(self.root, "L1"))
         for side in ("baseline", "candidate"):
             tasks = [json.loads(l) for l in (self.out / "full" / side / "tasks.jsonl").read_text().splitlines()]
             self.assertEqual(len(tasks), result[side]["tasks"])
@@ -221,9 +221,22 @@ class PrepareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "candidate changes the meta layer"):
             self.prepare("meta", candidate="candidate", controls_ref="HEAD")
         self.assertTrue(lab.is_meta("tests/integrity-rubric.json"))
+        self.assertTrue(lab.is_meta("lab/L2/contract.json"))
+        self.assertFalse(lab.is_meta("lab/L2/contract.json", "L1"))
         self.assertTrue(lab.is_meta("lab/L7/criteria.json"))
         self.assertFalse(lab.is_meta("lab/L7/README.md"))
         self.assertFalse(lab.is_meta("skills/research-survey/SKILL.md"))
+
+    def test_freezing_the_next_round_does_not_unlock_or_break_this_one(self):
+        before = lab.meta_digest(self.root, "L1")
+        write(self.root, "lab/L3/contract.json", "{}\n")
+        write(self.root, "lab/L3/criteria.json", "{}\n")
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "-m", "freeze L3")
+        self.assertEqual(lab.meta_digest(self.root, "L1"), before)
+        write(self.root, "skills/research-survey/SKILL.md", SURVEY + "Resolve every DOI.\n")
+        self.assertEqual(self.prepare("after-l3")["round"], "L1")
+        self.assertNotEqual(lab.meta_digest(self.root, "L3"), before)
 
     def test_targeted_round_runs_affected_and_protected_scenarios(self):
         write(self.root, "skills/research-survey/references/sources.md", "Resolve sources by DOI.\n")
@@ -244,6 +257,17 @@ class PrepareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside the declared targets"):
             self.prepare("t2", round_id="L2", scope="targeted", targets=["research-survey"], controls_ref="HEAD")
         self.assertIsNotNone(lab.full_round_missing("L4", self.root / "lab"))
+
+    def test_undeclared_scenarios_use_named_suite_or_entry_skills(self):
+        known = {"research-navigate", "research-focus", "research-write", "research-analyze"}
+        self.assertEqual(lab.scenario_skills({"id": "x", "request": "Use research-analyze and research-write."},
+                                             "paper-presentation", known), {"research-analyze", "research-write"})
+        self.assertEqual(lab.scenario_skills({"id": "x", "input": "Recover the theme."}, "research-focus", known),
+                         {"research-focus"})
+        self.assertEqual(lab.scenario_skills({"id": "x", "prompt": "Route this."}, "routing", known),
+                         {"research-navigate"})
+        self.assertEqual(lab.scenario_skills({"id": "x", "skill": "research-write", "prompt": "research-focus"},
+                                             "core", known), {"research-write"})
 
     def test_file_targets_follow_links_but_not_hand_offs(self):
         files, edges = lab.link_graph(self.root / "skills")

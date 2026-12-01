@@ -13,8 +13,9 @@ The score condition is met only when, in addition:
 * every registered panel lineage reviewed the final revision;
 * each lineage has a calibration record for this venue profile whose accepted
   and rejected calibration papers are separated by at least ``--min-separation``;
-* the claim audit and reference check (``--claim-audit``, ``--refs``) passed on
-  the same manuscript digest;
+* the claim audit (run with ``--final``, so no deferred number or ``TBD`` is
+  left) and the reference check (``--claim-audit``, ``--refs``) passed on the
+  same manuscript digest;
 * every raw score reaches the threshold (default 8, inclusive, unrounded).
 
 Scores are a necessary signal, never sufficient: the coordinator still checks
@@ -128,6 +129,8 @@ def check(ledger, root, threshold=Decimal(8), calibration=None, claim_audit=None
             problems.append(f'{label} report missing')
         elif report.get('manuscript_sha256') != digest or report.get('passed') is not True:
             problems.append(f'{label} did not pass on the final manuscript digest')
+    if isinstance(claim_audit, dict) and claim_audit.get('final') is not True:
+        problems.append('claim audit was not run with --final (deferred numbers or TBD may remain)')
     unit = independence_unit(registry)
     return {'status': 'met' if not problems else 'outstanding', 'threshold': str(threshold),
             'final_revision': final,

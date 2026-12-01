@@ -69,10 +69,12 @@ review compares dispositions/repairs; navigate coordinates dependencies.
 Writing preserves verified status and does not turn a preference into a finding.
 
 The optimizer uses actual task outcomes and measured cost under frozen protected
-controls. Keep its 20% allowance, at most three candidates, one revision per
-candidate and one validated combined publication per M1-M5 milestone. A native
+controls. Inside a research project it only logs retrospective events; candidate
+changes run in repository workflow-lab rounds with the lab's own budget, at most
+three candidates and one revision each, and the owner's approval. A native
 comparison cannot authorize adoption, change held-out criteria, relax a budget,
 create a recursive optimizer cycle or delay a completed paper. Follow
+[the workflow lab](../../research-optimize/references/workflow-lab.md) and
 [the optimization protocol](../../research-optimize/references/optimization-protocol.md).
 
 Comparison records remain internal. Neither M4 nor M5 blind reviewer receives
@@ -145,8 +147,10 @@ pending consumption, an explicit recorded flag and all active reservations.
 Exact rational arithmetic checks the envelope. These declarations do not measure
 real balances or create a server-enforced cost cap. Never infer coverage from a
 key, prior successful call or catalog. Optimization additionally checks both
-model/time dimensions within the existing 20% allowance and preserves all frozen
-criteria, measured outcomes, candidate/revision/publication limits.
+model/time dimensions within the lab round's own approved budget (state
+`lab-round`; `within20`, a fifth of the project budget, remains for records of
+the earlier project-embedded optimizer) and preserves all frozen criteria,
+measured outcomes, candidate/revision/publication limits.
 
 ## Shared worker admission and durable receipts
 

@@ -12,9 +12,10 @@ signals; its result decides whether the change stays or is partly reverted.
 **Frozen controls.** `contract.json` (with the round design: a full round over
 the core and integrity suites, improvement mode, 3 to 12 runs), `criteria.json`
 (24 cases; the integrity suite is held out and protected) and `usage.json`.
-They were re-frozen before any run, with the paired-statistics lab and again
-when the proposition-tree scenarios joined the meta layer; the commit that last
-changed `contract.json` or `criteria.json` is the controls ref. The budget limits are
+They were re-frozen before any run whenever the meta layer changed (the
+paired-statistics lab, the proposition-tree scenarios, the end-to-end review
+fixes); the commit that last changed `contract.json` or `criteria.json` is the
+controls ref. The budget limits are
 `null` until the owner approves an amount: the state helper allows recording
 but blocks spending until then.
 
