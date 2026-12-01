@@ -163,6 +163,7 @@ def make_repo(tmp):
     }
     root.mkdir()
     git(root, "init", "-q")
+    git(root, "config", "core.autocrlf", "false")
     for rel, text in files.items():
         write(root, rel, text)
     git(root, "add", "-A")
@@ -261,6 +262,12 @@ class PrepareTests(unittest.TestCase):
             self.prepare("grow", mode="ablation")
         with self.assertRaises(ValueError):
             self.prepare("wide", mode="ablation", margin=0.2)
+
+    def test_line_endings_alone_are_not_a_change(self):
+        write(self.root, "skills/research-survey/SKILL.md", SURVEY.replace("\n", "\r\n") + "Resolve every DOI.\r\n")
+        result = self.prepare("crlf")
+        self.assertEqual(result["text"]["changed_files"], ["research-survey/SKILL.md"])
+        self.assertEqual(result["text"]["added_lines"], 1)
 
     def test_rewrites_are_reported_and_extend_adds_runs(self):
         write(self.root, "skills/research-survey/SKILL.md", "# Survey\n\nRewritten from scratch.\n")
