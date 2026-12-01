@@ -8,7 +8,7 @@
 
 ## 开始使用
 
-需要 Python 3.12 或更新版本。结构校验依赖 PyYAML，绘图示例依赖 Matplotlib；共享服务器适配器另需 Paramiko。
+需要 Python 3.12 或更新版本。结构校验依赖 PyYAML，绘图示例依赖 Matplotlib；共享服务器适配器另需 Paramiko（`pip install -r requirements-ssh.txt`）。
 
 macOS / Linux：
 
