@@ -71,12 +71,16 @@ def criteria_for(item, rubric):
     return [], rubric
 
 
-def plan(out, runs, names=None, seed=0, skills_root="skills", conditions=("with_skill", "without_skill")):
-    """skills_root lets the workflow lab point with_skill tasks at a baseline or candidate suite."""
+def plan(out, runs, names=None, seed=0, skills_root="skills", conditions=("with_skill", "without_skill"),
+         only=None, default_skills=()):
+    """skills_root lets the workflow lab point with_skill tasks at a baseline or candidate suite;
+    only restricts the plan to "suite/id" keys; default_skills load for scenarios that declare none."""
     out.mkdir(parents=True, exist_ok=True)
     tasks = []
     for suite, (items, rubric) in load_suites(names).items():
         for item in items:
+            if only is not None and f"{suite}/{item.get('id')}" not in only:
+                continue
             for condition in conditions:
                 for run in range(1, runs + 1):
                     key = f"{suite}/{item.get('id')}/{condition}/{run}"
@@ -84,7 +88,7 @@ def plan(out, runs, names=None, seed=0, skills_root="skills", conditions=("with_
                         "task_id": hashlib.sha256(key.encode()).hexdigest()[:16],
                         "suite": suite, "scenario": item.get("id"), "condition": condition, "run": run,
                         "prompt": _prompt(item),
-                        "skills": ([f"{skills_root}/{s}/SKILL.md" for s in _skills(item)]
+                        "skills": ([f"{skills_root}/{s}/SKILL.md" for s in (_skills(item) or default_skills)]
                                    if condition == "with_skill" else []),
                         "instructions": ("Answer the request as the research agent. Use only the listed skills."
                                          if condition == "with_skill" else

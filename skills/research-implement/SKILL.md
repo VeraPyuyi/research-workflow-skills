@@ -61,6 +61,18 @@ the change as stale until design approves the change and affected runs are
 repeated. Keep a validation or test split that method development never reads
 when the protocol defines one; report when no such split exists.
 
+For a delegated engineering task, snapshot the tree first and check the change
+afterwards with [`scripts/check_scope.py`](scripts/check_scope.py): the allowed
+paths, plus the tests, evaluator and protocol files as protected paths. A
+worker's PASS is a claim until you rerun the protected tests and read its
+evidence (diff, commands, outputs). Protected tests assert the code path that
+actually ran, so a special case for the test input cannot pass them.
+
+When speed matters, keep the plain reference implementation. Accept an
+optimized version only with numerical parity on the protected tests (outputs
+and, for trained components, gradients) and a measured speedup at the actual
+workload; otherwise keep the reference.
+
 ## Deliver and finish
 
 Deliver the actual implementation and configuration, interfaces/run instructions,

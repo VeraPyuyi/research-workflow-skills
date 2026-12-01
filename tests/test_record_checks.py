@@ -177,6 +177,23 @@ class ClaimAuditTests(unittest.TestCase):
         report = self.audit(r"We use $$x = 0.5 y$$ and \label{eq:0.3} with Section 3.2.")
         self.assertEqual(report["numbers_checked"], 0)
 
+    def test_deferred_numbers_are_counted_and_block_the_final_audit(self):
+        draft = ("% deferred: seed 3 still running\nAccuracy reaches 91.7\\% on the test set.\n"
+                 "Latency is TBD.\n")
+        report = self.audit(draft)
+        self.assertTrue(report["passed"], report["problems"])
+        self.assertEqual([(d["text"], d["reason"]) for d in report["deferred"]], [("91.7\\%", "seed 3 still running")])
+        self.assertEqual(report["placeholders"], [{"file": "paper.tex", "line": 3}])
+        self.assertFalse(self.audit(draft, final=True)["passed"])
+        self.assertTrue(self.audit("Accuracy reaches 83.1\\%.", final=True)["passed"])
+
+    def test_deferred_markers_need_a_reason_and_a_number(self):
+        self.assertFalse(self.audit("Accuracy reaches 91.7\\%. % deferred:\n")["passed"])
+        stale = self.audit("<!-- deferred: pending rerun -->\nAccuracy reaches 83.1\\%.\n")
+        self.assertFalse(stale["passed"])
+        self.assertIn("covers no untraced number", stale["problems"][0])
+        self.assertTrue(self.audit("Accuracy reaches 91.7\\%. <!-- deferred: pending rerun -->\n")["passed"])
+
 
 if __name__ == "__main__":
     unittest.main()
