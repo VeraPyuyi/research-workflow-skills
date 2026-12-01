@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — cleanup
+
+Removed files nothing reads or links to: `tests/model-collaboration-smoke.json`
+(never loaded by the behaviour evaluator) and `docs/math-rsi-deployment-20261118.md`
+(a deployment snapshot of contract 1.5 that no longer describes any
+installation). Release receipts, dated validation notes and study records stay
+as provenance.
+
 ## 2026-12-01 — second end-to-end check
 
 Fresh clones of both branches from GitHub ran the README commands, every
