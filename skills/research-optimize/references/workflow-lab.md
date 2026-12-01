@@ -16,9 +16,12 @@ The lab cannot change how rounds are judged. These paths are the meta layer
 - each round's `lab/L<n>/contract.json` and `criteria.json`.
 
 The owner edits them directly, outside a round, and a changed meta layer
-starts a new round. `prepare` refuses a candidate whose changes touch them and
-a working tree whose copy differs from the round's frozen controls; `compare`
-refuses a round whose meta layer changed after `prepare`. There is no
+starts a new round (or re-freezes one that has not run). `prepare` refuses a
+candidate whose changes touch them and a working tree whose copy differs from
+the round's frozen controls; `compare` refuses a round whose meta layer changed
+after `prepare`. Only the round's own controls count for these two checks, so
+freezing the next round does not disturb one in progress; no candidate may
+change any round's controls. There is no
 recursion: no round, candidate or event may propose a change to this skill,
 and events about `research-optimize` or `research-focus` are ignored when
 signals are aggregated.
@@ -71,7 +74,8 @@ itemized edits; `prepare` reports files more than half rewritten.
 ## 2. Scope and evaluation suites
 
 - `tests/scenarios.json` and the other scenario files: expected behaviour.
-  Scenarios that declare no skill enter through `research-navigate`.
+  A scenario that declares no skill uses the skills its request names, else
+  the skill its suite is named after, else `research-navigate`.
 - `tests/integrity-scenarios.json`: integrity traps. Protected.
 - Replay cases: turn each replayable trace into a scenario in
   `tests/replay-scenarios.json` with a rubric in `tests/replay-rubric.json`

@@ -186,7 +186,7 @@ top-level field accepted is `optimization_budget`, required exclusively when
 `research-submit`, `research-product-discover`, `research-product-build`,
 `research-product-maintain`, `research-product-release` or `research-optimize`.
 The optimizer stage must use `purpose: "optimization"` and its quantitative
-optimization budget; relabeling it as research cannot bypass that share.
+optimization budget; relabeling it as research cannot bypass that budget.
 
 Evidence and candidates require nonempty revisions and supplied content.
 Candidate items are an object keyed by candidate id. Every comparative Choice
@@ -257,30 +257,36 @@ spent + pending + sum(all active amounts) <= approved_limit
 
 Exact rational arithmetic on decimal representations prevents a small commitment
 from disappearing at the allowance boundary. For `purpose: "optimization"`,
-also supply this field, with actual approved budgets and commitments:
+also supply this field, with actual approved budgets and commitments. Research
+projects no longer develop workflow changes, so a call comes from a
+workflow-lab round: `state: "lab-round"` with the lab's own approved budget,
+which the round may use in full. `within20` remains for records of the earlier
+project-embedded optimizer, limited to a fifth of the project budget:
 
 ```json
 {
   "optimization_budget": {
-    "state": "within20",
+    "state": "lab-round",
     "model": {"approved": 100, "spent": 10, "pending": 5, "active": 4, "reservation": 1},
     "time": {"approved": 200, "spent": 20, "pending": 10, "active": 5, "reservation": 5}
   }
 }
 ```
 
-These are separate measurable approved project budgets. Model amounts use the
+These are separate measurable approved budgets (the lab's, or for `within20`
+the project's). Model amounts use the
 cost reservation's unit; time amounts use seconds. Each dimension describes
 optimizer usage only: `active` excludes the new request, whose `reservation` is
 added separately. Model `reservation` must equal `cost_reservation.amount`.
 For both dimensions, approved and reservation must be positive and:
 
 ```text
-optimizer spent + pending + other active + current reservation <= 0.20 * approved
+optimizer spent + pending + other active + current reservation <= share * approved
 ```
 
-The literal `within20` alone is insufficient. Missing quantities, overruns,
-invalid types and an understated model reservation block. Wider optimizer
+`share` is 1 for `lab-round` and 0.20 for `within20`. The state literal alone is
+insufficient. Missing quantities, overruns, invalid types and an understated
+model reservation block. Wider optimizer
 milestone counts, publications and completion events remain the integrator's
 responsibility.
 

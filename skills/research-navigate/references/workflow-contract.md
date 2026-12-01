@@ -50,7 +50,8 @@ Use stable identifiers or unambiguous references appropriate to the existing too
 | Dispatch | Stage, requested/actual model and effort, free status, quota pool, dependencies, write scope, review and fallback |
 | Full-paper Goal, when requested | Native binding, completion contract, startup authority, milestone, valid/stale coverage, venue-profile revision and two review-round records |
 | Submission content audit | Exact artifact hashes, nested/member/metadata coverage, redacted findings, scoped exceptions, manual/rendered checks and unresolved gaps; private author-side record, excluded from blind inputs |
-| Workflow improvement | Stable stage event, retained strengths, weaknesses, cost/commitments, frozen criteria, candidate outcomes, review and release/adoption references |
+| Proposition tree, when used | Thesis version, propositions with parent, route and dependencies, reuse relationship and sources, linked claims, and routes with falsifier and budget ([proposition tree](proposition-tree.md)) |
+| Workflow improvement | Retrospective stage events: strengths, tagged weaknesses with trace references, cost. Candidate changes, criteria and releases belong to repository workflow-lab rounds, not to the project |
 | Decision assistance, when used | Candidate/evidence/criteria versions, requested and served identity, raw structured outputs, usage, final choice and evidence-based disposition |
 
 Do not create empty records for irrelevant stages. Link existing records instead

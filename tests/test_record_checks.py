@@ -68,6 +68,18 @@ class RecordCheckTests(unittest.TestCase):
                 jsonl(base, [dict(self.claim, **change)])
                 self.assertTrue(any(expected in x for x in records.check(self.p, "M3")))
 
+    def test_a_claim_resting_only_on_sources_needs_no_protocol(self):
+        reused = dict(claim_id="C2", status="supported", run_ids=[], source_ids=["smith2020"], deviations=[])
+        jsonl(self.p / "research/analysis/claims.jsonl", [self.claim, reused])
+        self.assertEqual(records.check(self.p, "M3"), [])
+        jsonl(self.p / "research/analysis/claims.jsonl", [self.claim, dict(reused, run_ids=["r1"])])
+        self.assertTrue(any("C2 does not cite a locked protocol" in x for x in records.check(self.p, "M3")))
+        jsonl(self.p / "research/analysis/claims.jsonl", [self.claim, reused])
+        jsonl(self.p / "research/literature.jsonl", [dict(id="smith2020", read_depth="full", verified="unresolved")])
+        self.assertTrue(any("rests on source smith2020" in x for x in records.check(self.p, "M4")))
+        jsonl(self.p / "research/literature.jsonl", [dict(id="smith2020", read_depth="full", verified="resolved")])
+        self.assertEqual(records.check(self.p, "M4"), [])
+
     def test_synthetic_runs_must_be_declared(self):
         jsonl(self.p / "research/runs/ledger.jsonl",
               [dict(attempt_id="r1", protocol_sha256=self.lock["sha256"], status="completed",

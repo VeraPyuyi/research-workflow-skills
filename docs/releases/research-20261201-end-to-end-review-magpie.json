@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "workflow-release",
+  "receipt_id": "research-20261201-end-to-end-review-magpie",
+  "status": "passed",
+  "bundle_digest": "sha256:03595988bffabfff0102e196a28f962b7cf15e83b12ed2cf853f55c4d7f638d5",
+  "evidence_refs": [
+    "docs/CHANGELOG.md",
+    "tests/test_workflow_lab.py",
+    "tests/test_record_checks.py",
+    "tests/test_reviewer_panel.py",
+    "tests/test_jev_decide.py",
+    "tests/test_propositions.py",
+    "tests/test_behavior_eval.py",
+    ".github/workflows/ci.yml"
+  ],
+  "coverage": {
+    "unit_tests_run": 402,
+    "unit_tests_skipped": 1,
+    "validate_skills": "passed",
+    "validate_presentation_study": "passed with fetched data",
+    "check_links": "passed",
+    "platform": "linux, Python 3.13; paramiko not installed (remote client tested with mocks)",
+    "behavior_eval_runs": 0,
+    "live_paper_reviews": 0,
+    "end_to_end_projects": 0,
+    "limit": "offline code and consistency checks only; no model calls, no real research project"
+  }
+}
