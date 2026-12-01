@@ -64,7 +64,13 @@ reruns just because a venue recommends code availability.
 ## Rebuttal and revision
 
 Use actual reviewer/editor comments. Map each to evidence, a response, manuscript
-changes and any necessary experiment. Distinguish completed work from commitments.
+changes and any necessary experiment. Distinguish completed work from commitments:
+verify the rebuttal folder (`ledger.json`, verbatim `reviews/*`, tagged `replies/*.md`,
+concrete `done` manuscript locations, `bindings.json`, and `manifest.json` source
+diffs) with [`scripts/check_rebuttal.py`](scripts/check_rebuttal.py), and verify
+final LaTeX builds and layout limits with
+[`paper_gate.py`](../research-write/scripts/paper_gate.py) (`--no-sorry`) and
+[`layout_audit.py`](../research-write/scripts/layout_audit.py).
 Route substantive research changes back to the relevant stage and budget review;
 do not fabricate reviewer feedback, results or agreement.
 

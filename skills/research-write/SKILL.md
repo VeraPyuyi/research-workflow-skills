@@ -82,9 +82,17 @@ generalization, mechanism or real-task claims.
    Use appropriate artifact tooling when layout or compilation matters and record
    actual validation rather than claiming an unperformed render/build.
    Before freezing a manuscript for M4/M5, run [`scripts/claim_audit.py`](scripts/claim_audit.py)
-   (every reported number traces to the claim record or a generated table) and
-   the survey skill's `verify_refs.py` on the bibliography, both bound to the
-   manuscript digest. Resolve each untraced number or unresolved reference, or
+   (every reported number traces to the claim record or a generated table),
+   [`scripts/paper_gate.py`](scripts/paper_gate.py) (`--fix --compile --no-sorry`
+   for terminology/acronym/xref consistency, prose-vs-table numeric agreement,
+   float drift, workflow-leak checks, and zero remaining `% gate-sorry` gaps),
+   [`scripts/layout_audit.py`](scripts/layout_audit.py) (`.log` overflow line
+   mapping, desk-reject spacing scan, and `--snapshot-prose` / `--verify-prose`
+   token lock when adjusting layout), and
+   the survey skill's `verify_refs.py` on the bibliography, all bound to the
+   manuscript digest. For multi-round (`1 -> N`) revisions after review, apply
+   [revision-and-descarring.md](references/revision-and-descarring.md) before
+   polishing prose. Resolve each untraced number or unresolved reference, or
    record why it is exempt.
    Preserve the type and level of every uncertainty estimate; an untyped `+/-`
    is not automatically a confidence interval. Keep unresolved source or result
