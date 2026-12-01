@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "workflow-release",
+  "receipt_id": "research-20261201-lab-statistics-magpie",
+  "status": "passed",
+  "bundle_digest": "sha256:a340d444d252d905cb9b6617e1e160a8690bb69af83a7da9e863f4013527477f",
+  "evidence_refs": [
+    "docs/lab-statistics-20261201.md",
+    "tests/test_workflow_lab.py",
+    "tests/test_record_checks.py",
+    "tests/test_check_scope.py",
+    "tests/test_skill_budget.py",
+    "tests/test_behavior_eval.py",
+    ".github/workflows/ci.yml"
+  ],
+  "coverage": {
+    "unit_tests_run": 390,
+    "unit_tests_skipped": 1,
+    "validate_skills": "passed",
+    "validate_presentation_study": "passed with fetched data",
+    "check_links": "passed",
+    "platform": "linux, Python 3.13; paramiko not installed (remote client tested with mocks)",
+    "behavior_eval_runs": 0,
+    "live_paper_reviews": 0,
+    "end_to_end_projects": 0,
+    "limit": "offline code and consistency checks only; no model calls, no real research project"
+  }
+}

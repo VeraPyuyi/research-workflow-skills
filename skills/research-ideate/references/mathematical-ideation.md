@@ -80,6 +80,19 @@ counterexamples, actual check status and corresponding validation tasks.
 Record author derivation, independent checking and machine verification distinctly;
 none implies the others. A proof assistant is optional, not a new dependency.
 
+Check cheapest first. Property-based tests or a small numerical search catch
+shape, sign and edge-case errors in seconds; a symbolic or SMT check asserts the
+negation of an inequality and expects no solution, returning a concrete
+counterexample otherwise; a proof assistant is for claims the paper rests on,
+and counts only with no `sorry`, `admit` or unproved axiom left. Any certificate
+holds only for the model it encodes, so state that model's assumptions next to
+the result.
+
+When a theorem explains an empirical result, bind each hypothesis it uses to
+the code and setting where it should hold and to a measurement that checks it
+there, or mark it unchecked. A bound that covers an idealized algorithm does not
+cover the implemented one until their differences are accounted for.
+
 For formal experiments in a theory-driven study, identify the problem,
 assumptions, claim and proof status, prediction/validation target, approved protocol
 and resources. A remaining proof gap does not bar already authorized informative

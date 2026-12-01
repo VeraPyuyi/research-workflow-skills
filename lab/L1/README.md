@@ -9,8 +9,11 @@ lowering any integrity scenario?
 measurement of an already merged change rather than a response to recurring
 signals; its result decides whether the change stays or is partly reverted.
 
-**Frozen controls.** `contract.json`, `criteria.json` (24 cases; the integrity
-suite is held out and protected) and `usage.json`. The budget limits are
+**Frozen controls.** `contract.json` (with the round design: a full round over
+the core and integrity suites, improvement mode, 3 to 12 runs), `criteria.json`
+(24 cases; the integrity suite is held out and protected) and `usage.json`.
+They were re-frozen with the paired-statistics lab before any run; the commit
+that last changed `contract.json` or `criteria.json` is the controls ref. The budget limits are
 `null` until the owner approves an amount: the state helper allows recording
 but blocks spending until then.
 
@@ -24,7 +27,10 @@ python scripts/workflow_lab.py prepare --round L1 --baseline-ref 4a5c2d0 --candi
 
 Then follow steps 4 and 5 of `skills/research-optimize/references/workflow-lab.md`:
 answer every task in a fresh agent, grade blind with a different model
-lineage, summarize both sides and run `compare`. Record the comparison, the
-review and the owner's decision here.
+lineage, summarize both sides and run `compare --round .build/lab/L1/round.json`;
+if it asks for more runs, `extend` and repeat. Commit `comparison.json` here and
+record the review and the owner's decision.
 
-**Size.** 24 scenarios x 3 runs x 2 sides = 144 answers and 144 gradings.
+**Size.** 24 scenarios x 3 runs x 2 sides = 144 answers and 144 gradings at
+first; close scenarios may grow to 6 and then 12 runs. L1 covers two suites,
+so it is not the periodic full round over every suite.

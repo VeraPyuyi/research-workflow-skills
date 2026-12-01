@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-01 — lab statistics and adopted practices
+
+The workflow lab compares rounds with paired statistics and reruns close
+results instead of widening a tolerance, supports ablation rounds and targeted
+rounds with a periodic full round, and locks its own meta layer so no round can
+change how rounds are judged. Practices adopted from Proofline and
+research-direction-selector: counted draft deferrals with a final audit, a
+scope check for delegated changes, evidence instead of verdicts from workers,
+analytic floors for efficiency claims, a cheapest-first verification ladder,
+trivial baselines, finding carry-over between review rounds and a SKILL.md line
+budget. See [the notes](lab-statistics-20261201.md).
+
 ## 2026-11-23 — workflow lab
 
 The optimizer is split into project retrospective events and repository-level

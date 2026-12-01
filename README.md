@@ -122,4 +122,4 @@ python scripts/check_links.py
 
 **许可证**：[Apache License 2.0](LICENSE)，Copyright 2026 VeraPyuyi。该许可证覆盖本仓库中作者自己的代码、skill 与文档；论文表达研究只收录了作者对公开论文的描述、元数据与页码定位，不包含、也不重新授权论文原文或图表。
 
-变更历史见 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
+变更历史见 [docs/CHANGELOG.md](docs/CHANGELOG.md)；修改约定（实验室流程、元层锁定、审查发现转回归测试）见 [CONTRIBUTING.md](CONTRIBUTING.md)。
