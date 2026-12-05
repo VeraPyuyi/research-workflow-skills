@@ -18,6 +18,8 @@ Resolve its credential reference at runtime. Share CPU, RAM and GPU capacity;
 reserve bounded resources without default exclusive allocation. Query stable job
 IDs before retries and retain running workflow/protocol/code versions across
 suite updates.
+When the submitting host cannot read the job's filesystem and the job log is the
+only channel back, read [batch-scheduler.md](references/batch-scheduler.md).
 
 ## Reconcile before execution
 

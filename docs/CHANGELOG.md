@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-05 — results and task status through job logs
+
+`research-experiment` gains `scripts/log_transport.py` and
+`references/batch-scheduler.md` for schedulers where the submitting host cannot
+read the job's filesystem. Result files return through the job log and are
+written only when complete and matching their SHA-256; task completion is read
+from markers the payload prints, not from the scheduler's status. Observed in
+a project run: a job was reported as succeeded although its payload had failed
+while fetching model weights, a task's output stayed invisible for 27 minutes
+behind `tail`, and results could leave the cluster only through logs. The
+reference also covers progress lines, mirrored downloads and shared accounts.
+Release metadata is not rebuilt in this change.
+
 ## 2026-12-02 — string author fields in reference checks
 
 `verify_refs.py` compared the first character of a one-string author field
